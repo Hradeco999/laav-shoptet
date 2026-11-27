@@ -1,0 +1,304 @@
+/* LAAV – Shoptet custom CSS | breakpointy: mobil ≤767, tablet 768–991, desktop ≥992 */
+
+/* 1. Proměnné */
+:root {
+  --color-primary-black: #111;
+  --color-pure-white: #fff;
+  --color-secondary-grey: #8E8E8E;
+  --color-accent-amber: #C5A27D;
+  --color-border-grey: #E2E2E2;
+  --color-light-grey: #BDBDBD;
+  --color-medium-grey: #555;
+  --bg-light: var(--color-pure-white);
+  --text-dark: var(--color-medium-grey);
+  --text-black: var(--color-primary-black);
+  --font-main: 'Jost', sans-serif;
+  --fw-base: 400; /* změň na 500 pro původní vzhled */
+}
+
+/* Bez zaoblených rohů v celém e-shopu */
+*, *::before, *::after { border-radius: 0 !important; }
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--bg-light) !important;
+}
+.content-wrapper, .content-wrapper-in {
+  background-color: var(--bg-light) !important;
+  margin: 0 auto !important;
+}
+
+/* 2. Typografie */
+body, h1, h2, h3, h4, h5, h6,
+.navigation-in > ul > li > a,
+.p-detail-info .p-short-description,
+.btn, .price-final, .p-name,
+.price-standard, .price-save,
+.p-final-price-wrapper, .p-unit-price,
+.p-in .p-name {
+  font-family: var(--font-main) !important;
+  font-weight: var(--fw-base) !important;
+}
+
+/* 3. Navigace */
+.navigation-buttons a, .navigation-buttons a:hover {
+  background-color: transparent;
+  color: var(--color-accent-amber) !important;
+}
+.navigation-buttons [class^="icon-"], .navigation-buttons [class*=" icon-"],
+.navigation-buttons a:hover [class^="icon-"], .navigation-buttons a:hover [class*=" icon-"] {
+  color: var(--color-accent-amber) !important;
+}
+.breadcrumbs { background-color: var(--bg-light) !important; }
+.flag.flag-discount { display: none; }
+
+/* 4. Bannery */
+.next-to-carousel-banners .extended-banner-texts {
+  background-color: transparent !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  color: var(--color-pure-white) !important;
+  font-size: clamp(1.5rem, 4vw, 2.625rem) !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+.next-to-carousel-banners .extended-banner-texts .extended-banner-text {
+  margin: 0 1rem 0 0;
+  color: var(--color-pure-white);
+}
+.benefitBanner__data { color: var(--color-secondary-grey); margin-top: 4px; }
+@media (min-width: 768px) {
+  .next-to-carousel-banners { column-gap: 8px; }
+}
+@media (min-width: 992px) {
+  .next-to-carousel-banners .extended-banner-texts { text-shadow: 0 2px 12px rgba(0, 0, 0, .15); }
+}
+
+/* 5. Ceny */
+.prices, .p-bottom .prices, .p-in .prices, .product-widget-item .prices {
+  display: block !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  min-height: 1.56rem !important;
+  margin-bottom: .31rem !important;
+}
+.products-block > div .p .p-in .p-bottom > div .prices {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+}
+.products-block > div .p .p-in .p-bottom > div .prices .price-final { flex: 0 0 auto !important; }
+.price-standard {
+  text-decoration: line-through !important;
+  opacity: .6 !important;
+  color: var(--color-light-grey) !important;
+}
+
+/* 6. Tlačítka */
+.product .p-tools .btn, .product .p-tools .btn-detail {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 4rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: .05rem !important;
+  background-color: var(--color-primary-black) !important;
+  color: var(--color-pure-white) !important;
+  border: 1px solid var(--color-border-grey) !important;
+}
+.product .p-tools .btn:hover {
+  background-color: var(--color-accent-amber) !important;
+  color: var(--color-primary-black) !important;
+}
+
+/* 7. Produktová karta */
+.product .p-name {
+  min-height: 2.6rem !important;
+  max-height: 2.6rem !important;
+  overflow: hidden !important;
+  margin-bottom: .625rem !important;
+}
+.product .p-bottom {
+  min-height: 6.25rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+}
+.p-image-wrapper { background-color: transparent !important; pointer-events: auto !important; }
+.p-image-wrapper .flags {
+  top: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+.p .image {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4; /* případně 1 / 1 */
+  overflow: hidden;
+}
+.p .image img, .p .image img.swap-image {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 8. Hero */
+.laav-new-hero {
+  background-color: var(--bg-light) !important;
+  width: 100% !important;
+  padding: 4.3rem 0 !important;
+}
+.laav-left-content h1 {
+  font-size: clamp(2rem, 5vw, 2.875rem) !important;
+  text-transform: uppercase !important;
+  line-height: 1.05 !important;
+  color: var(--text-black) !important;
+}
+.laav-right-content p {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  color: var(--text-dark) !important;
+}
+.welcome-wrapper { text-align: center; }
+
+/* 9. Patička */
+.footer-newsletter-full-width, .homepage-latest-contribution-full-width { display: none !important; }
+:where(body.ums_page_element_headings--off) #footer h4 > span::after {
+  background-color: var(--color-accent-amber) !important;
+  border: 1px solid var(--color-accent-amber) !important;
+}
+.footer-logo-container { margin: 45px 0 0; max-width: 280px; width: 100%; }
+@media (min-width: 1200px) {
+  .footer-logo-container { margin-left: 60px; }
+}
+
+/* 10. Platební loga */
+.custom-footer__onlinePayments p img[data-src*="payments.png"] { display: none !important; }
+.custom-footer__onlinePayments p::after {
+  content: '';
+  display: block;
+  background: url('/user/documents/upload/payment_group.svg') no-repeat;
+  background-size: contain;
+  width: 100%;
+  height: 50px;
+}
+
+/* 11. Mobil (do 767 px) */
+@media (max-width: 767px) {
+  .laav-flex-box { flex-direction: column; gap: 1.25rem; }
+  .next-to-carousel-banners .extended-banner-texts,
+  .next-to-carousel-banners .extended-banner-texts .extended-banner-text,
+  .next-to-carousel-banners .extended-banner-texts .extended-banner-title,
+  .extended-banner-text span {
+    color: var(--color-primary-black) !important;
+    position: relative !important;
+    display: block !important;
+    text-align: center !important;
+    margin: 10px 0 !important;
+  }
+}
+
+/* 12. Vánoční informační lišta (sezónní – po akci smazat i s HTML) */
+.laav-christmas-bar {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #000;
+  color: #fff !important;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .2px;
+  text-align: center;
+  text-decoration: none !important;
+  transition: background-color .25s ease;
+}
+.laav-christmas-bar:hover { background-color: #1a1a1a; color: #fff !important; }
+.laav-christmas-bar strong { font-weight: 600; color: inherit; }
+.laav-christmas-bar .laav-separator { display: inline-block; margin: 0 10px; opacity: .4; }
+.laav-christmas-bar .laav-mobile { display: none; }
+.laav-christmas-bar .laav-nowrap { white-space: nowrap; }
+.laav-christmas-bar .laav-more { text-decoration: underline; text-underline-offset: 3px; }
+@media screen and (max-width: 1024px) {
+  .laav-christmas-bar { padding: 10px 15px; font-size: 12px; }
+  .laav-christmas-bar .laav-desktop { display: none; }
+  .laav-christmas-bar .laav-mobile { display: block; }
+}
+
+/* 13. Košík: upsell dárkové taštičky */
+.gift-upsell {
+  margin: 32px 0;
+  font-family: inherit;
+  color: inherit;
+  container-type: inline-size;
+  container-name: gift-upsell;
+}
+.gift-upsell__title { font-size: 20px; font-weight: 600; margin: 0 0 14px; }
+.gift-upsell__card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  border: 1px solid #d9d9d9;
+  padding: 16px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.gift-upsell__img { width: 100%; align-self: start; }
+.gift-upsell__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+.gift-upsell__body { min-width: 0; display: flex; flex-direction: column; }
+.gift-upsell__name { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+.gift-upsell__desc { margin: 0 0 12px; line-height: 1.5; max-width: 62ch; }
+.gift-upsell__meta { margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+.gift-upsell__meta span { font-weight: 600; }
+.gift-upsell__foot { margin-top: auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.gift-upsell__price { font-size: 20px; font-weight: 600; white-space: nowrap; }
+.gift-upsell__btn {
+  appearance: none; border: 0; cursor: pointer; background: #111; color: #fff;
+  padding: 12px 24px; font: inherit; font-weight: 600; white-space: nowrap;
+}
+.gift-upsell__btn:hover { background: #333; }
+.gift-upsell__btn:focus-visible { outline: 3px solid #888; outline-offset: 2px; }
+
+@container gift-upsell (max-width: 540px) {
+  .gift-upsell__title { font-size: 18px; margin-bottom: 12px; }
+  .gift-upsell__card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-areas: "img name" "img desc" "img meta" "foot foot";
+    column-gap: 14px;
+    row-gap: 0;
+    padding: 12px;
+  }
+  .gift-upsell__body { display: contents; }
+  .gift-upsell__img  { grid-area: img; }
+  .gift-upsell__name { grid-area: name; font-size: 16px; line-height: 1.25; margin: 0 0 6px; }
+  .gift-upsell__desc { grid-area: desc; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
+  .gift-upsell__meta { grid-area: meta; font-size: 13px; line-height: 1.5; margin: 0; }
+  .gift-upsell__foot { grid-area: foot; margin-top: 14px; flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
+  .gift-upsell__price { font-size: 18px; }
+  .gift-upsell__btn { padding: 12px 18px; font-size: 15px; }
+}
+@container gift-upsell (max-width: 340px) {
+  .gift-upsell__card { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; }
+  .gift-upsell__desc { display: none; }
+  .gift-upsell__btn { padding: 12px 14px; font-size: 14px; }
+}
