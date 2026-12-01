@@ -209,7 +209,7 @@ body, h1, h2, h3, h4, h5, h6,
 }
 
 /* 12. Vánoční informační lišta (sezónní – po akci smazat i s HTML) */
-.laav-christmas-bar {
+a.laav-christmas-bar {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -227,19 +227,19 @@ body, h1, h2, h3, h4, h5, h6,
   text-decoration: none !important;
   transition: background-color .25s ease;
 }
-.laav-christmas-bar:hover { background-color: #5C262C; color: #F8F0E6 !important; }
-.laav-christmas-bar:focus-visible { outline: 2px solid #D9B98F; outline-offset: -5px; }
-.laav-christmas-bar strong { font-weight: 600; color: #D9B98F; }
-.laav-christmas-bar .laav-star { color: #D9B98F; margin-right: 4px; }
-.laav-christmas-bar .laav-separator { display: inline-block; margin: 0 9px; font-size: 0; }
-.laav-christmas-bar .laav-separator::before { content: '✦'; font-size: 10px; color: #D9B98F; }
-.laav-christmas-bar .laav-mobile { display: none; }
-.laav-christmas-bar .laav-nowrap { white-space: nowrap; }
-.laav-christmas-bar .laav-more { text-decoration: underline; text-underline-offset: 3px; }
+a.laav-christmas-bar:hover { background-color: #5C262C; color: #F8F0E6 !important; }
+a.laav-christmas-bar:focus-visible { outline: 2px solid #D9B98F; outline-offset: -5px; }
+a.laav-christmas-bar strong { font-weight: 600; color: #D9B98F; }
+a.laav-christmas-bar .laav-star { color: #D9B98F; margin-right: 4px; }
+a.laav-christmas-bar .laav-separator { display: inline-block; margin: 0 9px; font-size: 0; opacity: 1; }
+a.laav-christmas-bar .laav-separator::before { content: '✦'; font-size: 10px; color: #D9B98F; }
+a.laav-christmas-bar .laav-mobile { display: none; }
+a.laav-christmas-bar .laav-nowrap { white-space: nowrap; }
+a.laav-christmas-bar .laav-more { text-decoration: underline; text-underline-offset: 3px; }
 @media screen and (max-width: 1024px) {
-  .laav-christmas-bar { padding: 10px 15px; font-size: 12px; }
-  .laav-christmas-bar .laav-desktop { display: none; }
-  .laav-christmas-bar .laav-mobile { display: block; }
+  a.laav-christmas-bar { padding: 10px 15px; font-size: 12px; }
+  a.laav-christmas-bar .laav-desktop { display: none; }
+  a.laav-christmas-bar .laav-mobile { display: block; }
 }
 
 /* 13. Košík: upsell dárkové taštičky */
