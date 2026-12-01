@@ -346,3 +346,6 @@ body, h1, h2, h3, h4, h5, h6,
   .next-to-carousel-banners .banner-wrapper::before,
   .next-to-carousel-banners .banner-wrapper::after { display: none; }
 }
+
+/* 15. Košík: automatický výběr nejvyššího dárku – bez tlačítka „Změnit“ */
+.laav-gift-auto .free-gift-trigger { display: none !important; }
