@@ -16,8 +16,9 @@
 
     if (document.getElementById('gift-upsell')) return;
 
-    // Taštička už je v košíku → nezobrazovat
-    var scope = document.querySelector('.cart-table, .cart-content, #content') || document.body;
+    // Taštička už je v košíku jako placená položka → nezobrazovat
+    var scope = document.querySelector('.cart-table');
+    if (!scope) return;
     if (scope.textContent.indexOf(PRODUCT_NAME) !== -1) return;
 
     var target = document.querySelector('.cart-table')
@@ -73,8 +74,72 @@
     });
   }
 
+  /* ---------- Košík: stav dárků (hladiny řídí Shoptet) ---------- */
+  function giftState() {
+    var gift = document.querySelector('[data-testid="wrapperOrderGift"], [data-testid="selectGiftWrapper"]');
+    var form = document.querySelector('[data-testid="formSelectGift"]');
+    var next = document.querySelector('[data-testid="giftMotivation"]');
+    var done = document.getElementById('laav-gift-done');
+
+    // Pod 490 Kč nabídneme placenou taštičku, od 490 Kč je zdarma
+    var upsell = document.getElementById('gift-upsell');
+    if (gift) { if (upsell) upsell.remove(); }
+    else if (!upsell && document.querySelector('.cart-table')) giftUpsell();
+
+    // 490–889 Kč: oznámení místo výzvy k výběru
+    if (gift && next) {
+      var span = next.querySelector('span');
+      var sum = span && span.querySelector('strong');
+      var bar = span && span.querySelector('.price-range');
+      if (sum && bar && span.textContent.indexOf('vyšší dárek') === -1) {
+        var amount = sum.textContent;
+        span.innerHTML = 'Objednejte ještě za <strong></strong> a získáte vyšší dárek <strong>ZDARMA</strong>.';
+        span.querySelector('strong').textContent = amount;
+        span.appendChild(bar);
+      }
+    }
+
+    // 890 Kč+: potvrzení splněné hladiny
+    if (!form || next) { if (done) done.remove(); return; }
+
+    var first = form.querySelector('li');
+    var active = form.querySelector('li.active');
+    if (!active) return;
+
+    // „Změnit“ skryjeme jen tehdy, když je vybraný nejvyšší (první) dárek
+    var box = form.closest('.free-gift');
+    if (box) box.classList.toggle('laav-gift-auto', active === first);
+
+    if (done) return;
+    var host = document.querySelector('.extras-wrap');
+    if (!host) {
+      var cols = document.querySelectorAll('.extras-wrapper .extras-col');
+      if (!cols.length) return;
+      host = document.createElement('div');
+      host.className = 'extras-wrap';
+      cols[cols.length - 1].appendChild(host);
+    }
+    var name = active.querySelector('[data-testid="textGiftName"], .free-gift-name');
+    host.insertAdjacentHTML('beforeend',
+      '<div class="extra gift" id="laav-gift-done" role="status"><i class="icon-gift"></i>' +
+      '<span>Získáváte dárek <strong>ZDARMA</strong>: <b></b>.<div class="price-range"><div style="width:100%"></div></div></span></div>');
+    document.querySelector('#laav-gift-done b').textContent =
+      (name ? name.textContent : active.textContent).trim();
+  }
+
+  // Shoptet překresluje košík AJAXem, proto stav obnovujeme po každé změně
+  function watchCart() {
+    var queued = false;
+    giftState();
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; giftState(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
-    if (location.pathname.indexOf('/kosik') === 0) giftUpsell();
+    if (location.pathname.indexOf('/kosik') === 0) watchCart();
   });
 })();
