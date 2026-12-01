@@ -213,21 +213,26 @@ body, h1, h2, h3, h4, h5, h6,
   display: block;
   width: 100%;
   box-sizing: border-box;
-  background-color: #000;
-  color: #fff !important;
-  padding: 12px 20px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%2745%27%20fill%3D%27white%27%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2711%27%20r%3D%271.1%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2763%27%20cy%3D%2736%27%20r%3D%27.8%27%20opacity%3D%27.4%27%2F%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%278%27%20r%3D%27.7%27%20opacity%3D%27.35%27%2F%3E%3Ccircle%20cx%3D%27151%27%20cy%3D%2739%27%20r%3D%271.2%27%20opacity%3D%27.45%27%2F%3E%3Ccircle%20cx%3D%27197%27%20cy%3D%2719%27%20r%3D%27.8%27%20opacity%3D%27.4%27%2F%3E%3C%2Fsvg%3E") repeat, #4E1F24;
+  color: #F8F0E6 !important;
+  outline: 1px solid rgba(217, 185, 143, .6); /* zlatý vnitřní rámeček */
+  outline-offset: -5px;
+  padding: 13px 20px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 400;
   line-height: 1.6;
-  letter-spacing: .2px;
+  letter-spacing: .4px;
   text-align: center;
   text-decoration: none !important;
   transition: background-color .25s ease;
 }
-.laav-christmas-bar:hover { background-color: #1a1a1a; color: #fff !important; }
-.laav-christmas-bar strong { font-weight: 600; color: inherit; }
-.laav-christmas-bar .laav-separator { display: inline-block; margin: 0 10px; opacity: .4; }
+.laav-christmas-bar:hover { background-color: #5C262C; color: #F8F0E6 !important; }
+.laav-christmas-bar:focus-visible { outline: 2px solid #D9B98F; outline-offset: -5px; }
+.laav-christmas-bar strong { font-weight: 600; color: #D9B98F; }
+.laav-christmas-bar .laav-star { color: #D9B98F; margin-right: 4px; }
+.laav-christmas-bar .laav-separator { display: inline-block; margin: 0 9px; font-size: 0; }
+.laav-christmas-bar .laav-separator::before { content: '✦'; font-size: 10px; color: #D9B98F; }
 .laav-christmas-bar .laav-mobile { display: none; }
 .laav-christmas-bar .laav-nowrap { white-space: nowrap; }
 .laav-christmas-bar .laav-more { text-decoration: underline; text-underline-offset: 3px; }
