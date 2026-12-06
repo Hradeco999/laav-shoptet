@@ -138,8 +138,32 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
+  /* ---------- Patička: ikony online plateb ---------- */
+  function footerPayments() {
+    var box = document.querySelector('.custom-footer__onlinePayments');
+    if (!box || box.querySelector('.laav-pay')) return;
+
+    var methods = [
+      ['visa', 'Visa'],
+      ['mastercard', 'Mastercard'],
+      ['apple-pay', 'Apple Pay'],
+      ['google-pay', 'Google Pay'],
+      ['shoptet-pay', 'Shoptet Pay']
+    ];
+    var html = '<div class="laav-pay">' + methods.map(function (m) {
+      return '<span class="laav-pay__item laav-pay__item--' + m[0] + '" role="img" aria-label="' + m[1] + '"></span>';
+    }).join('') + '</div>';
+
+    // Výchozí pruh Shoptetu nahradíme kartičkami; když by skript neběžel, zůstane výchozí pruh
+    var old = box.querySelector('p');
+    if (old) old.insertAdjacentHTML('afterend', html);
+    else box.insertAdjacentHTML('beforeend', html);
+    if (old) old.remove();
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
+    footerPayments();
     if (location.pathname.indexOf('/kosik') === 0) watchCart();
   });
 })();
