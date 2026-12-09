@@ -401,6 +401,117 @@
     }
   }
 
+  /* ---------- Stránka O nás (/o-nas/) ---------- */
+  // Nahrazuje obsah článku z administrace (.laav-about-page). H1 zůstává původní element.
+  // Když obsah v administraci tuto třídu nemá, zobrazí se beze změny. Styly: sekce 21 v css/main.css.
+  function aboutPage() {
+    var article = document.querySelector('#content .pageArticleDetail');
+    if (!article || article.classList.contains('laav-about')) return;
+    var header = article.querySelector('header');
+    var h1 = header && header.querySelector('h1');
+    var original = article.querySelector('.laav-about-page');
+    if (!h1 || !original) { article.classList.add('laav-about-skip'); return; }
+
+    // jednopísmenné předložky a spojky nesmí zůstat na konci řádku
+    function nbsp(t) { return t.replace(/([\s>])([aikosuvz]) /gi, '$1$2\u00a0'); }
+
+    var SHOP = '/user/shop/';
+    var GALLERY = '/user/documents/upload/gallery/';
+    var HERO = '76-3_vonna-svicka-black-opium-laav-candles-lifestyle-kava-vanilka-props.jpg';
+    var WICK = '52-2_vonna-svicka-fresh-man-laav-candles-detail-dreveny-knot-kokosovy-vosk.jpg';
+    var DARK = '46-4_vonna-svicka-baccarat-rouge-laav-candles-luxusni-rucni-vyroba.jpg';
+
+    function img(src, w, h, alt, extra) {
+      return '<img src="' + src + '" width="' + w + '" height="' + h + '" alt="' + alt + '" decoding="async"' +
+        (extra || ' loading="lazy"') + '>';
+    }
+    function product(file, alt, sizes) {
+      return img(SHOP + 'big/' + file, 1024, 1365, alt,
+        ' loading="lazy" srcset="' + SHOP + 'detail/' + file + ' 423w, ' + SHOP + 'big/' + file + ' 1024w" sizes="' + sizes + '"');
+    }
+    function value(path, title, text) {
+      return '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + path + '</svg>' +
+        '<h3>' + title + '</h3><p>' + text + '</p></li>';
+    }
+
+    header.className = 'laav-about__intro laav-about__wrap';
+    h1.textContent = 'Vytváříme atmosféru, která vás doprovází.';
+    h1.insertAdjacentHTML('beforebegin', '<p class="laav-about__eyebrow">Náš příběh</p>');
+    h1.insertAdjacentHTML('afterend', nbsp('<p class="laav-about__lead">LAAV není jen o svíčkách nebo difuzérech. Je to o pocitu, který si nesete s sebou – ať už zrovna odpočíváte doma, nebo jste na cestách.</p>'));
+
+    var html =
+      '<figure class="laav-about__hero laav-about__wrap"><picture>' +
+        '<source media="(max-width: 767px)" srcset="' + SHOP + 'big/' + HERO + '">' +
+        img(SHOP + 'big/' + HERO, 1024, 1365, 'Zapálená svíčka LAAV Midnight Essence s dřevěným knotem na kusu dřeva vedle hrušky',
+          ' fetchpriority="high" srcset="' + SHOP + 'big/' + HERO + ' 1024w, ' + SHOP + 'orig/' + HERO + ' 4096w" sizes="(min-width: 1248px) 1200px, 100vw"') +
+      '</picture></figure>' +
+
+      '<section class="laav-about__story laav-about__wrap" aria-labelledby="laav-about-story">' +
+        '<div class="laav-about__pair">' +
+          '<figure>' + img(GALLERY + 'Prodej%20-%20LAAV%20candles.jpg', 644, 860, 'Muž v čepici LAAV chystá svíčky na prodejním stánku') + '</figure>' +
+          '<figure>' + img(GALLERY + 'Trh%20-%20LAAV%20candles.jpg', 644, 860, 'Řady vonných svíček LAAV na stole během trhu') + '</figure>' +
+        '</div>' +
+        '<div class="laav-about__copy">' +
+          '<p class="laav-about__eyebrow">01 / Náš příběh</p>' +
+          '<h2 id="laav-about-story">Vše začalo v roce 2023.</h2>' +
+          '<p>V naší malé dílně jsme si dali za cíl vnést do každodenních chvil trochu víc klidu a čistoty.</p>' +
+          '<p>Věříme, že kvalitní vůně dokáže proměnit náladu v místnosti i v interiéru auta.</p>' +
+          '<p>Chceme být vaším přátelským průvodcem světem vůní, který si zakládá na poctivém řemesle a lidském přístupu.</p>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="laav-about__quote" aria-label="Naše filozofie">' +
+        '<blockquote class="laav-about__wrap"><p><span>„Záleží nám na&nbsp;tom, co dýcháte.</span> <span>Proto nehledáme zkratky.“</span></p></blockquote>' +
+      '</section>' +
+
+      '<section class="laav-about__craft laav-about__wrap" aria-labelledby="laav-about-craft">' +
+        '<div class="laav-about__copy">' +
+          '<p class="laav-about__eyebrow">02 / Naše ingredience</p>' +
+          '<h2 id="laav-about-craft">Čisté složení pro váš prostor.</h2>' +
+          '<dl class="laav-about__facts">' +
+            '<div><dt>Vosk</dt><dd>Pro naše svíčky používáme přírodní kokosový vosk z Anglie.</dd></div>' +
+            '<div><dt>Knot</dt><dd>Dřevěné knoty, které při hoření jemně praskají.</dd></div>' +
+            '<div><dt>Difuzéry</dt><dd>Auto difuzéry vyrábíme bez alkoholu – pro čistou a dlouhotrvající vůni na každé cestě.</dd></div>' +
+            '<div><dt>Esence</dt><dd>Prémiové švýcarské vonné esence s certifikací IFRA, elegantní a vyvážené.</dd></div>' +
+          '</dl>' +
+        '</div>' +
+        '<figure>' + product(WICK, 'Detail hořícího dřevěného knotu ve svíčce LAAV Fresh Man na dřevěném špalku s mechem',
+          '(min-width: 1248px) 552px, (min-width: 992px) 45vw, (min-width: 680px) 640px, calc(100vw - 40px)') + '</figure>' +
+      '</section>' +
+
+      '<section class="laav-about__values laav-about__wrap" aria-labelledby="laav-about-values">' +
+        '<h2 id="laav-about-values">Naše hodnoty</h2>' +
+        '<ul>' +
+          value('<path d="M5 19C4 10 10 4.5 20 4c0 10-5.500 16-14.500 15z"/><path d="M4 20 14 10"/>',
+            'Přírodní původ', 'Kokosový vosk a ingredience s respektem k přírodě.') +
+          value('<path d="M8 12.500V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500a1.500 1.500 0 0 1 3 0V11m0-5a1.500 1.500 0 0 1 3 0v8c0 4-2.500 7-6 7-2.700 0-4-1.200-5.500-3.700L3.700 13a1.500 1.500 0 0 1 2.500-1.500L8 14"/>',
+            'Ruční výroba', 'Každý kus prošel našima rukama v pardubické dílně.') +
+          value('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17"/>',
+            'Minimalismus', 'Design, který neruší, ale dotváří váš domov i auto.') +
+          value('<path d="M12 3c1 4 6 6.500 6 11.500a6 6 0 0 1-12 0C6 11 8.500 9.500 9 7c2 1.500 2.500 3 2.500 4.500C13 9.500 13 6 12 3z"/>',
+            'Udržitelná radost', 'Navrženo pro dlouhé hoření a radost bez zbytečné zátěže.') +
+        '</ul>' +
+      '</section>' +
+
+      '<section class="laav-about__cta" aria-labelledby="laav-about-cta">' +
+        '<div class="laav-about__cta-copy">' +
+          '<h2 id="laav-about-cta">Objevte vůni, která je vám blízká.</h2>' +
+          '<p>Najděte svou vůni pro chvíle klidu doma i na cestách.</p>' +
+          '<div class="laav-about__actions">' +
+            '<a class="laav-about__btn" href="/vonne-svicky/"><span>Objevte naše vůně</span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15.500 1.500 20 6l-4.500 4.500"/></svg></a>' +
+            '<a class="laav-about__more" href="/difuzery-do-auta/">Difuzéry do auta</a>' +
+          '</div>' +
+        '</div>' +
+        '<figure>' + product(DARK, 'Svíčka LAAV Rouge Santal v černé dóze na naplaveném dřevě',
+          '(min-width: 992px) 50vw, 100vw') + '</figure>' +
+      '</section>';
+
+    var box = original.parentElement === article ? original : original.parentElement;
+    box.remove();
+    header.insertAdjacentHTML('afterend', nbsp(html));
+    article.classList.add('laav-about');
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
     footerPayments();
@@ -408,5 +519,6 @@
     xmasBar();
     swapFade();
     if (document.body.classList.contains('in-kontakty')) contactPage();
+    if (document.body.classList.contains('in-o-nas')) aboutPage();
   });
 })();
