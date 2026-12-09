@@ -578,20 +578,26 @@
   /* Strom kategorií bereme z (skrytého) sidebaru – vždy odpovídá administraci */
   function categoryTree(content) {
     var path = categoryPath();
-    var link = qa('.box-categories a', content).filter(function (a) { return pathOf(a) === path; })[0];
-    if (!link) return { path: path, items: [], parent: '' };
+    var link = qa('.box-categories .categories a', content).filter(function (a) { return pathOf(a) === path; })[0];
+    var group = link && link.closest('.categories');
+    var top = group && q(':scope > .topic > a', group);
+    if (!top) return { path: path, items: [], parent: '' };
+    // strom: .categories > .topic > a (hlavní kategorie) + ul > li > a (podkategorie, případně další úroveň)
     var li = link.closest('li');
-    var parentLi = li.parentElement.closest('li');
-    var group = q(':scope > ul', li) ? li : parentLi;
-    var items = [];
-    if (group) {
-      var head = q('a', group);
-      var key = pathOf(head).split('/').filter(Boolean).pop();
-      var all = (LAAV_CATEGORY_COPY[key] || {}).all || 'Vše';
-      items.push({ href: pathOf(head), text: all });
-      qa(':scope > ul > li > a', group).forEach(function (a) { items.push({ href: pathOf(a), text: label(a) }); });
+    var head = top, kids = qa(':scope > ul > li > a', group), parent = '';
+    if (li) {
+      var up = li.parentElement.closest('li');
+      parent = label(up ? q(':scope > a', up) : top);
+      if (q(':scope > ul', li)) { head = link; kids = qa(':scope > ul > li > a', li); }
+      else if (up) { head = q(':scope > a', up); kids = qa(':scope > ul > li > a', up); }
     }
-    return { path: path, items: items, parent: parentLi ? label(q('a', parentLi)) : '' };
+    var items = [];
+    if (kids.length) {
+      var key = pathOf(head).split('/').filter(Boolean).pop();
+      items.push({ href: pathOf(head), text: (LAAV_CATEGORY_COPY[key] || {}).all || 'Vše' });
+      kids.forEach(function (a) { items.push({ href: pathOf(a), text: label(a) }); });
+    }
+    return { path: path, items: items, parent: parent };
   }
 
   /* Category Hero + Category Navigation */
@@ -620,13 +626,15 @@
           first.classList.add('laav-has-headline');
         }
       }
-      if (perex.textContent.trim().length > 380) {
-        perex.classList.add('is-clamped');
-        var more = el('button', 'laav-more-text', 'Číst více');
+      var length = perex.textContent.trim().length;
+      if (length > 160) {
+        var clamp = length > 380 ? 'is-clamped' : 'is-clamped-mobile';
+        perex.classList.add(clamp);
+        var more = el('button', 'laav-more-text' + (length > 380 ? '' : ' laav-more-text--mobile'), 'Číst více');
         more.type = 'button';
         more.setAttribute('aria-expanded', 'false');
         more.addEventListener('click', function () {
-          var open = !perex.classList.toggle('is-clamped');
+          var open = !perex.classList.toggle(clamp);
           more.setAttribute('aria-expanded', String(open));
           more.textContent = open ? 'Méně' : 'Číst více';
         });
@@ -740,7 +748,7 @@
     });
     if (priceActive) active.push({ price: true, text: 'Cena: ' + (params.get('priceMin') || min) + ' – ' + (params.get('priceMax') || max) + ' Kč' });
 
-    var display = useful ? '' : 'none';
+    var display = active.length || (useful && total > 1) ? '' : 'none';
     if (button.style.display !== display) button.style.display = display;
     setText(q('span', button), 'Filtry' + (active.length ? ' (' + active.length + ')' : ''));
     return active;
@@ -821,8 +829,10 @@
     var area = q('.category-content-wrapper', content);
     if (area && !shown && !q('.laav-empty', area)) {
       var filtered = !!q('.laav-chips', content) || location.pathname !== tree.path || !!location.search;
+      var nativeEmpty = q('.empty-content', area);
+      if (filtered && nativeEmpty) nativeEmpty.classList.add('laav-off');
       if (filtered) area.appendChild(emptyState('Nic jsme nenašli', 'Zvoleným filtrům neodpovídá žádný produkt.', [{ href: tree.path, text: 'Zrušit filtry' }]));
-      else if (tree.items.length < 2) area.appendChild(emptyState('Zatím tu nic není', 'Podívejte se na ostatní nabídku.', mainCategories()));
+      else if (!nativeEmpty && tree.items.length < 2) area.appendChild(emptyState('Zatím tu nic není', 'Podívejte se na ostatní nabídku.', mainCategories()));
     }
   }
 
