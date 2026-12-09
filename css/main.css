@@ -421,3 +421,12 @@ a.laav-christmas-bar .laav-more { text-decoration: underline; text-underline-off
   .laav-xmas-bar { padding: 8px 12px; font-size: 12px; }
   .laav-xmas-bar__icon { width: 14px; height: 14px; }
 }
+
+
+/* 17. Původní promo banner Shoptetu (.site-msg) na mobilu: místo „fixed“ ho vrátíme do toku stránky pod hlavičku, aby nikdy nebyl překrytý ani oddělený mezerou. Vánoční lišta následuje hned pod ním. */
+@media (max-width: 767px) {
+  .overall-wrapper > .site-msg.information {
+    position: static;
+    top: auto;
+  }
+}
