@@ -1184,13 +1184,15 @@
     if (parent) parent.classList.add('laav-crumb-parent');
 
     // zkrácení jen tehdy, když typ produktu říká už nadřazená kategorie
-    var m = document.body.classList.contains('type-product') && !name.children.length && name.textContent.match(PRODUCT_TYPE_RE);
+    // Shoptet má za textem ještě prázdný span, proto se pracuje jen s prvním textovým uzlem
+    var text = name.firstChild && name.firstChild.nodeType === 3 ? name.firstChild : null;
+    var m = text && document.body.classList.contains('type-product') && text.textContent.trim().match(PRODUCT_TYPE_RE);
     if (m) {
       var above = items.slice(0, -1).map(function (i) { return i.textContent; }).join(' ');
       var needle = /svíčk/i.test(m[3]) ? /svíčk/i : (/difuz/i.test(m[3]) ? /difuz/i : /dárk/i);
       if (needle.test(above)) {
-        name.textContent = m[1];
-        name.appendChild(el('span', 'laav-vh', m[2] + m[3]));
+        text.textContent = m[1];
+        name.insertBefore(el('span', 'laav-vh', m[2] + m[3]), text.nextSibling);
       }
     }
 
