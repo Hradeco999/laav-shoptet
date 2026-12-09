@@ -412,6 +412,9 @@
     var original = article.querySelector('.laav-about-page');
     if (!h1 || !original) { article.classList.add('laav-about-skip'); return; }
 
+    // jednopísmenné předložky a spojky nesmí zůstat na konci řádku
+    function nbsp(t) { return t.replace(/([\s>])([aikosuvz]) /gi, '$1$2\u00a0'); }
+
     var SHOP = '/user/shop/';
     var GALLERY = '/user/documents/upload/gallery/';
     var HERO = '76-3_vonna-svicka-black-opium-laav-candles-lifestyle-kava-vanilka-props.jpg';
@@ -434,7 +437,7 @@
     header.className = 'laav-about__intro laav-about__wrap';
     h1.textContent = 'Vytváříme atmosféru, která vás doprovází.';
     h1.insertAdjacentHTML('beforebegin', '<p class="laav-about__eyebrow">Náš příběh</p>');
-    h1.insertAdjacentHTML('afterend', '<p class="laav-about__lead">LAAV není jen o svíčkách nebo difuzérech. Je to o pocitu, který si nesete s sebou – ať už zrovna odpočíváte doma, nebo jste na cestách.</p>');
+    h1.insertAdjacentHTML('afterend', nbsp('<p class="laav-about__lead">LAAV není jen o svíčkách nebo difuzérech. Je to o pocitu, který si nesete s sebou – ať už zrovna odpočíváte doma, nebo jste na cestách.</p>'));
 
     var html =
       '<figure class="laav-about__hero laav-about__wrap"><picture>' +
@@ -458,7 +461,7 @@
       '</section>' +
 
       '<section class="laav-about__quote" aria-label="Naše filozofie">' +
-        '<blockquote class="laav-about__wrap"><p><span>„Záleží nám na tom, co dýcháte.</span> <span>Proto nehledáme zkratky.“</span></p></blockquote>' +
+        '<blockquote class="laav-about__wrap"><p><span>„Záleží nám na&nbsp;tom, co dýcháte.</span> <span>Proto nehledáme zkratky.“</span></p></blockquote>' +
       '</section>' +
 
       '<section class="laav-about__craft laav-about__wrap" aria-labelledby="laav-about-craft">' +
@@ -505,7 +508,7 @@
 
     var box = original.parentElement === article ? original : original.parentElement;
     box.remove();
-    header.insertAdjacentHTML('afterend', html);
+    header.insertAdjacentHTML('afterend', nbsp(html));
     article.classList.add('laav-about');
   }
 
