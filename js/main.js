@@ -520,7 +520,10 @@
   // Jediné redakční texty, které Shoptet nemá kam uložit. Klíč = poslední část adresy kategorie.
   // Eyebrow lze přepsat i v administraci odstavcem s třídou „laav-eyebrow“ v popisu kategorie.
   var LAAV_CATEGORY_COPY = {
-    'vanocni-darky': { eyebrow: 'Vánoční kolekce', all: 'Všechny dárky' }
+    // eyebrow: '' = kategorie bez drobného popisku nad nadpisem
+    'vanocni-darky': { eyebrow: '', all: 'Všechny dárky' },
+    'darky-pro-ni': { eyebrow: '' },
+    'darky-pro-nej': { eyebrow: '' }
   };
 
   function q(sel, root) { return (root || document).querySelector(sel); }
@@ -636,7 +639,7 @@
     var perex = q('.category-perex', top);
     var key = tree.path.split('/').filter(Boolean).pop();
     var own = perex && q('p.laav-eyebrow', perex);
-    var eyebrow = own ? own.textContent.trim() : ((LAAV_CATEGORY_COPY[key] || {}).eyebrow || tree.parent);
+    var eyebrow = own ? own.textContent.trim() : ((LAAV_CATEGORY_COPY[key] || {}).eyebrow ?? tree.parent);
     if (h1 && eyebrow) h1.parentNode.insertBefore(el('p', 'laav-eyebrow-line', eyebrow), h1);
 
     if (perex) {
