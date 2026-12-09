@@ -259,11 +259,154 @@
     document.addEventListener('mouseout', onMove, true);
   }
 
+  /* ---------- Kontaktní stránka (/kontakty/) ---------- */
+  // Nativní formulář #formContact jen přesouváme – endpoint, názvy polí, skryté hodnoty,
+  // ochrana proti spamu i validace Shoptetu zůstávají beze změny. Styly: sekce 20 v css/main.css.
+  function contactPage() {
+    var article = document.querySelector('#content .pageArticleDetail');
+    if (!article || article.classList.contains('laav-contact')) return;
+    var form = document.getElementById('formContact');
+    var header = article.querySelector('header');
+    var h1 = header && header.querySelector('h1');
+    if (!form || !h1) { article.classList.add('laav-contact-skip'); return; }
+
+    var PHOTO = '82-2_vonna-svicka-tobacco-vanilla-laav-candles-atmosfera-tmave-pozadi-drevo.jpg';
+    function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + d + '</svg>'; }
+    function row(href, ico, label, value, extra) {
+      return '<a class="laav-contact__link" href="' + href + '"' + (extra || '') + '>' + icon(ico) +
+        '<span><span class="laav-contact__label">' + label + '</span>' +
+        '<span class="laav-contact__value">' + value + '</span></span></a>';
+    }
+
+    // Úvod (H1 zůstává původní element, mění se jen text)
+    var original = form.parentElement;
+    header.className = 'laav-contact__intro';
+    h1.textContent = 'Jsme tu pro vás.';
+    h1.insertAdjacentHTML('beforebegin', '<p class="laav-contact__eyebrow">Kontaktujte nás</p>');
+    h1.insertAdjacentHTML('afterend', '<p class="laav-contact__lead">S výběrem vůně i vaší objednávkou vám rádi pomůžeme.</p>');
+
+    var grid = document.createElement('div');
+    grid.className = 'laav-contact__grid';
+    grid.innerHTML =
+      '<section class="laav-contact__info" aria-labelledby="laav-contact-info">' +
+        '<h2 id="laav-contact-info">Spojme se</h2>' +
+        '<p class="laav-contact__text">Máte otázku? Napište nám nebo zavolejte.</p>' +
+        '<ul class="laav-contact__list">' +
+          '<li>' + row('mailto:info@laavcandles.com',
+            '<path d="M3 5.5h18v13H3z"/><path d="m3.5 6 8.5 7 8.5-7"/>', 'E-mail', 'info@laavcandles.com') + '</li>' +
+          '<li>' + row('tel:+420792770062',
+            '<path d="M5 3.5h4l1.5 4.5-2.3 1.6a12 12 0 0 0 6.2 6.2l1.6-2.3 4.5 1.5v4a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/>', 'Telefon', '+420 792 770 062') + '</li>' +
+          '<li class="laav-contact__social">' + row('https://www.instagram.com/laavcandles/',
+            '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>', 'Instagram', 'Sledujte nás',
+            ' target="_blank" rel="noopener"') + '</li>' +
+        '</ul>' +
+      '</section>' +
+      '<section class="laav-contact__card" aria-labelledby="laav-contact-form">' +
+        '<h2 id="laav-contact-form">Napište nám</h2>' +
+      '</section>' +
+      '<figure class="laav-contact__photo">' +
+        '<img src="/user/shop/big/' + PHOTO + '"' +
+          ' srcset="/user/shop/detail/' + PHOTO + ' 423w, /user/shop/big/' + PHOTO + ' 1024w"' +
+          ' sizes="(min-width: 1200px) 504px, (min-width: 992px) 45vw, (min-width: 680px) 640px, calc(100vw - 40px)"' +
+          ' width="1024" height="1365" loading="lazy" decoding="async"' +
+          ' alt="Hořící vonná svíčka LAAV candles na kameni s vanilkovými lusky a mochyní">' +
+      '</figure>';
+
+    var card = grid.querySelector('.laav-contact__card');
+    card.appendChild(form);
+    header.insertAdjacentElement('afterend', grid);
+    original.hidden = true; // původní úvodní odstavce z administrace
+    article.classList.add('laav-contact');
+
+    // Pole formuláře: placeholdery a automatické vyplňování
+    [['fullName', 'Vaše jméno', 'name'], ['email', 'vas@email.cz', 'email'], ['message', 'Jak vám můžeme pomoci?', 'off']]
+      .forEach(function (f) {
+        var el = form.querySelector('#' + f[0]);
+        if (!el) return;
+        el.setAttribute('placeholder', f[1]);
+        el.setAttribute('autocomplete', f[2]);
+      });
+
+    var button = form.querySelector('button[type="submit"]');
+    var label;
+    if (button) {
+      button.innerHTML = '<span>Odeslat zprávu</span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15.5 1.5 20 6l-4.5 4.5"/></svg>';
+      label = button.querySelector('span');
+    }
+
+    // Přístupnost: validační hlášky Shoptetu propojíme s poli pro čtečky obrazovky
+    function syncErrors() {
+      Array.prototype.forEach.call(form.querySelectorAll('.form-control[id]'), function (el) {
+        var wrap = el.closest('.js-validated-element-wrapper');
+        var msg = wrap && wrap.querySelector('.js-validator-msg');
+        var invalid = el.classList.contains('error-field') || el.classList.contains('js-error-field');
+        if (invalid) el.setAttribute('aria-invalid', 'true');
+        else el.removeAttribute('aria-invalid');
+        if (msg && invalid) {
+          if (!msg.id) msg.id = 'laav-error-' + el.id;
+          msg.setAttribute('role', 'alert');
+          el.setAttribute('aria-describedby', msg.id);
+        } else el.removeAttribute('aria-describedby');
+      });
+    }
+    new MutationObserver(syncErrors).observe(form, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
+    // Stav „odesílá se“ + ochrana proti dvojímu odeslání
+    var timer;
+    function idle() {
+      clearTimeout(timer);
+      if (!button) return;
+      button.removeAttribute('aria-disabled');
+      label.textContent = 'Odeslat zprávu';
+    }
+    if (button) {
+      button.addEventListener('click', function (e) {
+        if (button.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+        setTimeout(function () {
+          var bad = form.querySelector('.form-control.error-field, .form-control.js-error-field');
+          if (bad) bad.focus();
+        }, 50);
+      });
+      form.addEventListener('submit', function (e) {
+        setTimeout(function () {
+          if (e.defaultPrevented || !form.checkValidity() || form.querySelector('.error-field, .js-error-field')) return;
+          button.setAttribute('aria-disabled', 'true');
+          label.textContent = 'Odesíláme…';
+          timer = setTimeout(idle, 10000);
+        }, 0);
+      });
+      window.addEventListener('pageshow', idle);
+    }
+
+    // Hlášku Shoptetu o odeslání zopakujeme přímo u formuláře
+    var messages = document.querySelector('body > .messages');
+    function status() {
+      var msg = messages && messages.querySelector('.msg-success, .msg-error');
+      var text = msg && msg.textContent.trim();
+      if (!text) return;
+      var box = card.querySelector('.laav-contact__status');
+      if (!box) {
+        box = document.createElement('p');
+        card.insertBefore(box, form);
+      }
+      var error = msg.classList.contains('msg-error');
+      box.className = 'laav-contact__status' + (error ? ' laav-contact__status--error' : '');
+      box.setAttribute('role', error ? 'alert' : 'status');
+      if (box.textContent !== text) box.textContent = text;
+      idle();
+    }
+    if (messages) {
+      new MutationObserver(status).observe(messages, { childList: true, subtree: true });
+      status();
+    }
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
     footerPayments();
     if (location.pathname.indexOf('/kosik') === 0) watchCart();
     xmasBar();
     swapFade();
+    if (document.body.classList.contains('in-kontakty')) contactPage();
   });
 })();

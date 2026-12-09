@@ -508,3 +508,265 @@ a.laav-christmas-bar .laav-more { text-decoration: underline; text-underline-off
 @media (prefers-reduced-motion: reduce) {
   .laav-swap-ghost { display: none; }
 }
+
+
+/* 20. Kontaktní stránka /kontakty/ (HTML skládá js/main.js, funkce contactPage). Vše je omezené na body.in-kontakty. */
+body.in-kontakty {
+  --kt-bg: #F7F6F2;
+  --kt-text: #111;
+  --kt-muted: #6F6B63;
+  --kt-gold: #A78C6B;
+  --kt-gold-text: #856A48; /* tmavší zlatá pro text (kontrast na světlém pozadí) */
+  --kt-border: #D8D5CF;
+  --kt-line: #DDD9D0;
+  --kt-error: #9F3A2E;
+  --kt-ok: #3F5A4A;
+}
+body.in-kontakty,
+body.in-kontakty .content-wrapper,
+body.in-kontakty .content-wrapper-in,
+body.in-kontakty .breadcrumbs { background-color: var(--kt-bg) !important; }
+body.in-kontakty aside.sidebar { display: none !important; }
+body.in-kontakty main#content {
+  float: none;
+  flex: 1 1 100%;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 1248px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+body.in-kontakty main#content .content-inner { max-width: none; margin: 0; padding: 0; }
+
+/* než skript stránku poskládá, neukazujeme původní obsah; kdyby neběžel, po 2 s se zobrazí */
+body.in-kontakty .pageArticleDetail:not(.laav-contact):not(.laav-contact-skip) {
+  opacity: 0;
+  animation: laav-contact-fallback 0s linear 2s forwards;
+}
+@keyframes laav-contact-fallback { to { opacity: 1; } }
+
+body.in-kontakty .laav-contact { max-width: 1200px; margin: 0 auto; padding: 0 0 96px; color: var(--kt-text); }
+body.in-kontakty .laav-contact [hidden] { display: none !important; }
+
+/* úvod */
+body.in-kontakty .laav-contact__intro { margin: 0; padding: 40px 0 56px; text-align: center; border-bottom: 1px solid var(--kt-line); }
+body.in-kontakty .laav-contact__eyebrow {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--kt-gold-text);
+}
+body.in-kontakty .laav-contact__intro h1 { margin: 0; padding: 0; font-size: 54px; line-height: 1.1; letter-spacing: -.01em; text-align: center; color: var(--kt-text); }
+body.in-kontakty .laav-contact__lead { margin: 18px auto 0; max-width: 46ch; font-size: 17px; line-height: 1.6; color: var(--kt-muted); text-wrap: balance; }
+
+/* mřížka: v HTML je pořadí údaje → formulář → fotka (= pořadí na mobilu) */
+body.in-kontakty .laav-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "info form" "photo form";
+  column-gap: 80px;
+  align-items: start;
+  padding-top: 64px;
+}
+body.in-kontakty .laav-contact__info { grid-area: info; padding-top: 41px; } /* nadpisy obou sloupců v jedné lince */
+body.in-kontakty .laav-contact__card { grid-area: form; }
+body.in-kontakty .laav-contact__photo { grid-area: photo; }
+
+body.in-kontakty .laav-contact h2 { margin: 0; padding: 0; font-size: 30px; line-height: 1.2; text-align: left; color: var(--kt-text); }
+body.in-kontakty .laav-contact h2::before,
+body.in-kontakty .laav-contact h2::after { content: none; }
+body.in-kontakty .laav-contact__text { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--kt-muted); }
+
+/* kontaktní údaje */
+body.in-kontakty .laav-contact__list { margin: 28px 0 0; padding: 0; list-style: none; }
+body.in-kontakty .laav-contact__list li { margin: 0; padding: 0; background: none; }
+body.in-kontakty .laav-contact__list li::before { content: none; }
+body.in-kontakty .laav-contact__list li.laav-contact__social { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--kt-line); }
+body.in-kontakty .laav-contact__link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 56px;
+  color: var(--kt-text);
+  text-decoration: none;
+}
+body.in-kontakty .laav-contact__link svg {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--kt-gold);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .2s ease;
+}
+body.in-kontakty .laav-contact__label { display: block; font-size: 13px; line-height: 1.5; color: var(--kt-muted); }
+body.in-kontakty .laav-contact__value {
+  display: inline;
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; /* linka, která se vysune */
+  transition: background-size .3s ease;
+}
+body.in-kontakty .laav-contact__link:hover { color: var(--kt-text); text-decoration: none; }
+body.in-kontakty .laav-contact__link:hover .laav-contact__value { background-size: 100% 1px; }
+body.in-kontakty .laav-contact__link:hover svg { stroke: var(--kt-text); }
+body.in-kontakty .laav-contact__link:focus-visible { outline: 2px solid var(--kt-gold); outline-offset: 4px; }
+
+/* fotka */
+/* na desktopu fotka vyplní zbytek sloupce, takže končí v jedné lince s formulářem */
+body.in-kontakty .laav-contact__photo { align-self: stretch; position: relative; min-height: 280px; margin: 32px 0 0; }
+body.in-kontakty .laav-contact__photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  background: #E9E3D8;
+}
+
+/* karta formuláře */
+body.in-kontakty .laav-contact__card { box-sizing: border-box; padding: 40px; background: #fff; border: 1px solid var(--kt-border); }
+body.in-kontakty .laav-contact__card form { max-width: none; width: 100%; margin: 28px 0 0; padding: 0; }
+body.in-kontakty .laav-contact__card fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+body.in-kontakty .laav-contact__card .form-group { display: block; width: 100%; max-width: none; margin: 0 0 20px; padding: 0; }
+body.in-kontakty .laav-contact__card .form-group > label {
+  position: static;
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  transform: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--kt-text);
+  background: none;
+  pointer-events: auto;
+  opacity: 1;
+}
+body.in-kontakty .laav-contact__card .required-asterisk::after { color: var(--kt-gold-text); }
+body.in-kontakty .laav-contact__card .form-control-wrapper { display: block; width: 100%; max-width: none; }
+body.in-kontakty .laav-contact__card .form-control-wrapper > .form-control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 54px;
+  margin: 0;
+  padding: 0 16px;
+  font-family: var(--font-main);
+  font-size: 16px; /* pod 16 px iOS při psaní přibližuje stránku */
+  color: var(--kt-text);
+  background-color: #fff;
+  border: 1px solid var(--kt-border);
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+body.in-kontakty .laav-contact__card .form-control-wrapper > textarea.form-control { height: 208px; min-height: 168px; padding: 14px 16px; line-height: 1.55; resize: vertical; }
+body.in-kontakty .laav-contact__card .form-control::placeholder { color: #8A857C; opacity: 1; }
+body.in-kontakty .laav-contact__card .form-control-wrapper > .form-control:hover { border-color: var(--kt-gold); }
+body.in-kontakty .laav-contact__card .form-control-wrapper > .form-control:focus { border-color: var(--kt-text); box-shadow: 0 0 0 1px var(--kt-text); outline: none; }
+body.in-kontakty .laav-contact__card .form-control-wrapper > .form-control.error-field,
+body.in-kontakty .laav-contact__card .form-control-wrapper > .form-control.js-error-field { border-color: var(--kt-error); background-color: #fff; }
+body.in-kontakty .laav-contact__card .form-control-wrapper > .form-control:disabled { background-color: var(--kt-bg); color: var(--kt-muted); cursor: not-allowed; }
+body.in-kontakty .laav-contact__card .validator-msg,
+body.in-kontakty .laav-contact__card .js-validator-msg {
+  position: static;
+  display: block;
+  width: auto;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--kt-error);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+body.in-kontakty .laav-contact__card .js-validator-msg::before,
+body.in-kontakty .laav-contact__card .js-validator-msg::after { content: none; }
+
+/* informace o osobních údajích */
+body.in-kontakty .laav-contact__card .consents { margin: 0 0 20px; }
+body.in-kontakty .laav-contact__card .consents p { margin: 0; padding: 0; font-size: 13px; line-height: 1.6; color: var(--kt-muted); }
+body.in-kontakty .laav-contact__card .consents p span { color: inherit !important; }
+body.in-kontakty .laav-contact__card .consents a { color: var(--kt-gold-text) !important; text-decoration: underline; text-underline-offset: 3px; }
+body.in-kontakty .laav-contact__card .consents a:hover { color: var(--kt-text) !important; }
+
+/* tlačítko */
+body.in-kontakty .laav-contact__card .submit-wrapper { margin: 0; text-align: left; }
+body.in-kontakty .laav-contact__card .submit-wrapper .btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 24px;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: #111;
+  border: 1px solid #111;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+body.in-kontakty .laav-contact__card .submit-wrapper .btn:hover { color: #fff; background-color: #34312D; border-color: #34312D; }
+body.in-kontakty .laav-contact__card .submit-wrapper .btn:focus-visible { outline: 2px solid var(--kt-gold); outline-offset: 3px; }
+body.in-kontakty .laav-contact__card .submit-wrapper .btn:disabled,
+body.in-kontakty .laav-contact__card .submit-wrapper .btn[aria-disabled="true"] { color: #fff; background-color: #77736B; border-color: #77736B; cursor: wait; }
+body.in-kontakty .laav-contact__card .submit-wrapper .btn svg { width: 22px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.25; transition: transform .25s ease; }
+body.in-kontakty .laav-contact__card .submit-wrapper .btn:hover svg { transform: translateX(4px); }
+
+/* potvrzení / chyba po odeslání (text přebíráme z hlášky Shoptetu) */
+body.in-kontakty .laav-contact__status { margin: 24px 0 0; padding: 14px 16px; font-size: 15px; line-height: 1.5; border: 1px solid var(--kt-ok); color: var(--kt-ok); background: #F3F6F3; }
+body.in-kontakty .laav-contact__status--error { border-color: var(--kt-error); color: var(--kt-error); background: #FBF3F1; }
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  body.in-kontakty .laav-contact__grid { column-gap: 56px; }
+  body.in-kontakty .laav-contact__card { padding: 32px; }
+  body.in-kontakty .laav-contact__info { padding-top: 33px; }
+}
+@media (max-width: 991px) {
+  body.in-kontakty .laav-contact { max-width: 640px; padding-bottom: 72px; }
+  body.in-kontakty .laav-contact__intro { padding: 28px 0 40px; }
+  body.in-kontakty .laav-contact__intro h1 { font-size: 44px; }
+  body.in-kontakty .laav-contact__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "info" "form" "photo"; padding-top: 40px; }
+  body.in-kontakty .laav-contact__info { padding-top: 0; }
+  body.in-kontakty .laav-contact__card { margin-top: 40px; }
+  body.in-kontakty .laav-contact__card .form-control-wrapper > textarea.form-control { height: 168px; }
+  body.in-kontakty .laav-contact__photo { position: static; min-height: 0; }
+  body.in-kontakty .laav-contact__photo img { position: static; height: auto; aspect-ratio: 4 / 3; object-position: 50% 58%; }
+}
+@media (max-width: 767px) {
+  body.in-kontakty main#content { padding: 0 20px !important; }
+  body.in-kontakty .laav-contact { padding-bottom: 56px; }
+  body.in-kontakty .laav-contact__intro { padding: 20px 0 32px; }
+  body.in-kontakty .laav-contact__eyebrow { margin-bottom: 14px; font-size: 11px; }
+  body.in-kontakty .laav-contact__intro h1 { font-size: 36px; }
+  body.in-kontakty .laav-contact__lead { margin-top: 12px; font-size: 16px; }
+  body.in-kontakty .laav-contact__grid { padding-top: 32px; }
+  body.in-kontakty .laav-contact h2 { font-size: 26px; }
+  body.in-kontakty .laav-contact__list { margin-top: 20px; }
+  body.in-kontakty .laav-contact__link { gap: 16px; }
+  body.in-kontakty .laav-contact__link svg { flex-basis: 22px; width: 22px; height: 22px; }
+  body.in-kontakty .laav-contact__value { font-size: 17px; }
+  body.in-kontakty .laav-contact__card { margin-top: 32px; padding: 28px 20px; }
+  body.in-kontakty .laav-contact__photo { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.in-kontakty .laav-contact * { transition: none !important; }
+}
