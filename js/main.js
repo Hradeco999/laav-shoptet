@@ -1353,10 +1353,14 @@
       bar.classList.toggle('is-visible', on);
       document.body.classList.toggle('laav-has-sticky', on);
     }
-    new IntersectionObserver(function (e) {
-      passed = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+    // poslech scrollu: observer by nezachytil skok přes tlačítko (kotva, rychlé posunutí)
+    function onScroll() {
+      passed = button.getBoundingClientRect().bottom < 0;
       update();
-    }).observe(button);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
     var footer = document.getElementById('footer');
     if (footer) new IntersectionObserver(function (e) { footerSeen = e[0].isIntersecting; update(); }).observe(footer);
   }
