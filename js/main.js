@@ -581,7 +581,8 @@
     var link = qa('.box-categories .categories a', content).filter(function (a) { return pathOf(a) === path; })[0];
     var group = link && link.closest('.categories');
     var top = group && q(':scope > .topic > a', group);
-    if (!top) return { path: path, items: [], parent: '' };
+    // na telefonech Shoptet postranní strom kategorií nemusí vykreslit
+    if (!top) return categoryTreeFallback(content, path);
     // strom: .categories > .topic > a (hlavní kategorie) + ul > li > a (podkategorie, případně další úroveň)
     var li = link.closest('li');
     var head = top, kids = qa(':scope > ul > li > a', group), parent = '';
@@ -595,6 +596,31 @@
     if (kids.length) {
       var key = pathOf(head).split('/').filter(Boolean).pop();
       items.push({ href: pathOf(head), text: (LAAV_CATEGORY_COPY[key] || {}).all || 'Vše' });
+      kids.forEach(function (a) { items.push({ href: pathOf(a), text: label(a) }); });
+    }
+    return { path: path, items: items, parent: parent };
+  }
+
+  /* Záloha bez postranního stromu: hlavní menu, případně dlaždice podkategorií na stránce */
+  function categoryTreeFallback(content, path) {
+    var head = null, kids = [], parent = '';
+    qa('#navigation .menu-level-1 > li').some(function (li) {
+      var top = q(':scope > a', li);
+      var subs = qa(':scope > ul > li > a, :scope > ul > li > div > a', li);
+      if (!top || !subs.length) return false;
+      var child = subs.some(function (a) { return pathOf(a) === path; });
+      if (!child && pathOf(top) !== path) return false;
+      head = top;
+      kids = subs;
+      if (child) parent = label(top);
+      return true;
+    });
+    var base = head ? pathOf(head) : path;
+    if (!head) kids = qa('.subcategories li a', content);
+    var items = [];
+    if (kids.length) {
+      var key = base.split('/').filter(Boolean).pop();
+      items.push({ href: base, text: (LAAV_CATEGORY_COPY[key] || {}).all || 'Vše' });
       kids.forEach(function (a) { items.push({ href: pathOf(a), text: label(a) }); });
     }
     return { path: path, items: items, parent: parent };
@@ -726,7 +752,8 @@
     var priceActive = params.has('priceMin') || params.has('priceMax');
     var min = parseFloat((q('#categoryMinValue', wrapper) || {}).textContent);
     var max = parseFloat((q('#categoryMaxValue', wrapper) || {}).textContent);
-    var priceUseful = priceActive || max > min;
+    // při jediné ceně v kategorii vrací Shoptet rozsah cena až cena + 1: posuvník pak nic nefiltruje
+    var priceUseful = priceActive || max - min > 1;
     var useful = priceUseful;
     var slider = q('.slider-wrapper', wrapper);
     if (slider) slider.classList.toggle('laav-single', !priceUseful);
