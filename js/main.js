@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  // kořen repozitáře na jsDelivr (stejná verze jako tento skript), pro obrázky z img/
+  var ASSETS = ((document.currentScript && document.currentScript.src) || '').replace(/js\/main\.js.*$/, '');
+
   function onReady(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -417,7 +420,6 @@
 
     var SHOP = '/user/shop/';
     var GALLERY = '/user/documents/upload/gallery/';
-    var HERO = '76-3_vonna-svicka-black-opium-laav-candles-lifestyle-kava-vanilka-props.jpg';
     var WICK = '52-2_vonna-svicka-fresh-man-laav-candles-detail-dreveny-knot-kokosovy-vosk.jpg';
     var DARK = '46-4_vonna-svicka-baccarat-rouge-laav-candles-luxusni-rucni-vyroba.jpg';
 
@@ -440,11 +442,10 @@
     h1.insertAdjacentHTML('afterend', nbsp('<p class="laav-about__lead">LAAV není jen o svíčkách nebo difuzérech. Je to o pocitu, který si nesete s sebou – ať už zrovna odpočíváte doma, nebo jste na cestách.</p>'));
 
     var html =
-      '<figure class="laav-about__hero laav-about__wrap"><picture>' +
-        '<source media="(max-width: 767px)" srcset="' + SHOP + 'big/' + HERO + '">' +
-        img(SHOP + 'big/' + HERO, 1024, 1365, 'Zapálená svíčka LAAV Midnight Essence s dřevěným knotem na kusu dřeva vedle hrušky',
-          ' fetchpriority="high" srcset="' + SHOP + 'big/' + HERO + ' 1024w, ' + SHOP + 'orig/' + HERO + ' 4096w" sizes="(min-width: 1248px) 1200px, 100vw"') +
-      '</picture></figure>' +
+      '<figure class="laav-about__hero laav-about__wrap">' +
+        img(ASSETS + 'img/hero_o-nas.webp', 1800, 900, 'Zapálená svíčka LAAV Midnight Essence s dřevěným knotem na kusu dřeva vedle hrušky',
+          ' fetchpriority="high"') +
+      '</figure>' +
 
       '<section class="laav-about__story laav-about__wrap" aria-labelledby="laav-about-story">' +
         '<div class="laav-about__pair">' +
