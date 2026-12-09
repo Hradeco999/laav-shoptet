@@ -259,6 +259,9 @@
     document.addEventListener('mouseout', onMove, true);
   }
 
+  // jednopísmenné předložky a spojky nesmí zůstat na konci řádku
+  function nbsp(t) { return t.replace(/(^|[\s>])([aikosuvz]) /gi, '$1$2\u00a0'); }
+
   /* ---------- Kontaktní stránka (/kontakty/) ---------- */
   // Nativní formulář #formContact jen přesouváme – endpoint, názvy polí, skryté hodnoty,
   // ochrana proti spamu i validace Shoptetu zůstávají beze změny. Styly: sekce 20 v css/main.css.
@@ -411,9 +414,6 @@
     var h1 = header && header.querySelector('h1');
     var original = article.querySelector('.laav-about-page');
     if (!h1 || !original) { article.classList.add('laav-about-skip'); return; }
-
-    // jednopísmenné předložky a spojky nesmí zůstat na konci řádku
-    function nbsp(t) { return t.replace(/([\s>])([aikosuvz]) /gi, '$1$2\u00a0'); }
 
     var SHOP = '/user/shop/';
     var GALLERY = '/user/documents/upload/gallery/';
@@ -888,7 +888,7 @@
     [/výrob/i, '<path d="M8 12.500V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500a1.500 1.500 0 0 1 3 0V11m0-5a1.500 1.500 0 0 1 3 0v8c0 4-2.500 7-6 7-2.700 0-4-1.200-5.500-3.700L3.700 13a1.500 1.500 0 0 1 2.500-1.500L8 14"/>']
   ];
   function benefitIcons() {
-    qa('.benefitBanner.position--benefitCategory .benefitBanner__item').forEach(function (item) {
+    qa('.benefitBanner:is(.position--benefitCategory, .position--benefitHomepage) .benefitBanner__item').forEach(function (item) {
       var pic = q('.benefitBanner__picture', item);
       var title = q('.benefitBanner__title', item);
       if (!pic || !title || q('svg', pic)) return;
@@ -906,6 +906,7 @@
     var body = document.body.classList;
     if (body.contains('type-category')) { categoryPage(content); benefitIcons(); }
     if (body.contains('type-search')) { searchPage(content); benefitIcons(); }
+    if (body.contains('type-index')) benefitIcons();
   }
 
   function drawerEvents() {
@@ -961,6 +962,220 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
+  /* ---------- Homepage (styly: sekce 23 v css/main.css) ---------- */
+  // Fotky, odkazy, produkty, benefity, recenze, sezónní kampaň i závěrečný text se berou z administrace.
+  // Skript je jen skládá do sekcí; když v administraci něco chybí, sekce se vynechá.
+  var ARROW = '<svg class="laav-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15.5 1.5 20 6l-4.5 4.5"/></svg>';
+
+  // Texty karet rozcestníku. Popisek lze přepsat v administraci (text u banneru).
+  var LAAV_HERO_COPY = {
+    'vonne-svicky': { text: 'Atmosféra, kterou si zamilujete.', cta: 'Objevte svíčky' },
+    'difuzery-do-auta': { text: 'Vůně, která vás doprovází.', cta: 'Objevte difuzéry' }
+  };
+
+  function sectionHead(eyebrow, title, lead) {
+    var head = el('div', 'laav-head laav-wrap');
+    if (eyebrow) head.appendChild(el('p', 'laav-eyebrow-line', eyebrow));
+    head.appendChild(el('h2', '', nbsp(title)));
+    if (lead) head.appendChild(el('p', 'laav-lead', nbsp(lead)));
+    return head;
+  }
+
+  function link(cls, href, text) {
+    var a = el('a', cls, text);
+    a.href = href;
+    return a;
+  }
+
+  /* Category Card: nativní banner (odkaz, fotka, měření) zůstává, doplní se textová plocha */
+  function homeHero() {
+    qa('.next-to-carousel-banners .banner-wrapper > a').forEach(function (a) {
+      var img = q(':scope > img', a);
+      var native = q('.extended-banner-title', a);
+      var title = native && native.textContent.replace(/[\s›»>→]+$/, '').trim();
+      if (!img || !title) return;
+      var copy = LAAV_HERO_COPY[pathOf(a).split('/').filter(Boolean).pop()] || {};
+      var own = q('.extended-banner-text', a);
+      var text = (own && own.textContent.trim()) || copy.text;
+      var media = el('span', 'laav-card__media');
+      a.insertBefore(media, img);
+      media.appendChild(img);
+      var body = el('span', 'laav-card__body');
+      var left = el('span', 'laav-card__copy');
+      left.appendChild(el('h2', '', title));
+      if (text) left.appendChild(el('span', 'laav-card__text', nbsp(text)));
+      var cta = el('span', 'laav-link', copy.cta || 'Zobrazit nabídku');
+      cta.insertAdjacentHTML('beforeend', ARROW);
+      body.appendChild(left);
+      body.appendChild(cta);
+      a.appendChild(body);
+      a.classList.add('laav-card');
+    });
+  }
+
+  /* Oblíbené produkty: do 8 kusů Product Grid, víc kusů nechá nativní carousel Shoptetu.
+     Třídu je potřeba změnit dřív, než Shoptet na DOMContentLoaded carousel spustí. */
+  function homeProducts(content) {
+    var actions = null;
+    qa(':scope > .products-wrapper', content).forEach(function (wrap, i) {
+      var title = wrap.previousElementSibling;
+      if (title && title.classList.contains('homepage-group-title')) {
+        content.insertBefore(sectionHead(i ? '' : 'Oblíbené vůně', title.textContent.trim(), i ? '' : 'Objevte favority našich zákazníků.'), title);
+        title.classList.add('laav-off');
+      }
+      var list = q(':scope > .products', wrap);
+      if (!list) return;
+      if (!q(':scope > .products-block', list) && list.children.length <= 8) {
+        list.classList.remove('product-slider');
+        list.classList.add('products-block');
+      } else list.setAttribute('data-columns', '4');
+      if (actions) actions.remove();
+      actions = el('div', 'laav-actions');
+      actions.appendChild(link('', '/vonne-svicky/', 'Všechny svíčky'));
+      actions.appendChild(link('', '/difuzery-do-auta/', 'Všechny difuzéry'));
+      wrap.insertAdjacentElement('afterend', actions);
+    });
+    return actions;
+  }
+
+  /* Testimonial: čte recenze z banneru „Říkají o nás“. Recenze bez textu se nezobrazují. */
+  function homeReviews(content) {
+    var title = qa('.homepage-banners-full-width .homepage-group-title', content)
+      .filter(function (t) { return /říkají o nás/i.test(t.textContent); })[0];
+    var grid = title && title.nextElementSibling;
+    var banner = title && title.closest('.banner-wrapper');
+    if (!grid || !banner) return null;
+
+    var items = Array.prototype.map.call(grid.children, function (card) {
+      var walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+      var node, texts = [], stars = 0;
+      while ((node = walker.nextNode())) {
+        var t = node.textContent.replace(/\s+/g, ' ').trim();
+        if (!t) continue;
+        if (/^[★☆ ]+$/.test(t)) stars += (t.match(/★/g) || []).length;
+        else texts.push(t);
+      }
+      var source = '';
+      if (texts.length > 1 && /recenze/i.test(texts[texts.length - 1])) source = texts.pop();
+      var a = card.matches('a[href]') ? card : (q('a[href]', card) || card.closest('a[href]'));
+      var photo = q('img', card);
+      return {
+        name: texts[0], text: texts.slice(1).join(' '), stars: stars, source: source || 'Recenze na Google',
+        href: a && a.getAttribute('href'), photo: photo && (photo.getAttribute('data-src') || photo.getAttribute('src'))
+      };
+    }).filter(function (r) { return r.name && r.text; });
+    if (!items.length) return null;
+
+    var section = el('section', 'laav-reviews laav-wrap');
+    section.appendChild(sectionHead('Zkušenosti zákazníků', 'Říkají o nás'));
+    var ul = el('ul');
+    items.forEach(function (r) {
+      var li = el('li');
+      if (r.stars) {
+        var stars = el('span', 'laav-reviews__stars', new Array(r.stars + 1).join('★'));
+        stars.setAttribute('role', 'img');
+        stars.setAttribute('aria-label', 'Hodnocení ' + r.stars + ' z 5');
+        li.appendChild(stars);
+      }
+      li.appendChild(el('blockquote', '', r.text));
+      var by = el('div', 'laav-reviews__by');
+      if (r.photo) {
+        var img = el('img');
+        img.src = r.photo;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.width = img.height = 40;
+        by.appendChild(img);
+      }
+      var who = el('div');
+      who.appendChild(el('span', 'laav-reviews__name', r.name));
+      if (r.href) {
+        var src = link('laav-reviews__source', r.href, r.source);
+        src.target = '_blank';
+        src.rel = 'noopener';
+        src.setAttribute('aria-label', r.source + ' – ' + r.name + ' (otevře se v novém okně)');
+        who.appendChild(src);
+      } else who.appendChild(el('span', 'laav-reviews__source', r.source));
+      by.appendChild(who);
+      li.appendChild(by);
+      ul.appendChild(li);
+    });
+    section.appendChild(ul);
+    // obsah nahradíme uvnitř obalu banneru, aby zůstalo jeho měření
+    var host = q(':scope > span', banner) || banner;
+    host.textContent = '';
+    host.appendChild(section);
+    return banner;
+  }
+
+  function homeStory() {
+    var section = el('section', 'laav-story laav-wrap');
+    section.setAttribute('aria-labelledby', 'laav-story-title');
+    section.innerHTML = nbsp(
+      '<div class="laav-story__copy">' +
+        '<p class="laav-eyebrow-line">Poznejte LAAV candles</p>' +
+        '<h2 id="laav-story-title">Vůně s vlastním příběhem.</h2>' +
+        '<p>Od roku 2023 vytváříme vůně s důrazem na poctivé řemeslo, kvalitní ingredience a nadčasový design.</p>' +
+        '<a class="laav-btn" href="/o-nas/"><span>Náš příběh</span>' + ARROW + '</a>' +
+      '</div>' +
+      '<figure><img src="/user/documents/upload/gallery/Prodej%20-%20LAAV%20candles.jpg" width="644" height="860"' +
+        ' loading="lazy" decoding="async" alt="Muž v čepici LAAV chystá svíčky na prodejním stánku"></figure>');
+    return section;
+  }
+
+  /* Brand Statement: nadpis a text zůstávají z administrace (úvodní text homepage) */
+  function homeStatement(content) {
+    var wrapper = q(':scope > .welcome-wrapper', content);
+    var box = wrapper && q('.welcome', wrapper);
+    var head = box && q(':scope > .h1', box);
+    if (!head) return;
+    var h2 = el('h2', '', head.textContent.trim());
+    box.replaceChild(h2, head);
+    box.insertBefore(el('p', 'laav-eyebrow-line', 'Design, který voní.'), h2);
+    qa('p', box).forEach(function (p) {
+      if (p.classList.contains('laav-eyebrow-line')) return;
+      if (!p.textContent.trim()) p.remove();
+    });
+    var cta = link('laav-btn', '/vonne-svicky/', '');
+    cta.appendChild(el('span', '', 'Objevte svět LAAV'));
+    cta.insertAdjacentHTML('beforeend', ARROW);
+    box.appendChild(cta);
+    wrapper.classList.add('laav-statement');
+    content.appendChild(wrapper);
+  }
+
+  function homePage() {
+    var content = document.getElementById('content');
+    if (!content || content.classList.contains('laav-home')) return;
+    content.classList.add('laav-home');
+
+    // jediný H1 patří před rozcestník, aby seděla hierarchie nadpisů
+    var h1 = q(':scope > h1', content);
+    var hero = q('.carousel-wrapper');
+    if (h1 && hero) hero.parentNode.insertBefore(h1, hero);
+    homeHero();
+
+    var anchor = homeProducts(content) || q(':scope > .benefit-banners-full-width', content);
+    function place(node) {
+      if (!node) return;
+      if (anchor) anchor.insertAdjacentElement('afterend', node);
+      else content.appendChild(node);
+      anchor = node;
+    }
+    // sezónní kampaň: banner z administrace s obsahem .laav-campaign (vypnutím banneru sekce zmizí)
+    qa('.laav-campaign', content).forEach(function (campaign) {
+      var a = q('a[href]', campaign);
+      if (a) {
+        a.classList.add('laav-btn');
+        a.insertAdjacentHTML('beforeend', ARROW);
+      }
+      place(campaign.closest('.banner-wrapper') || campaign);
+    });
+    place(homeReviews(content));
+    place(homeStory());
+    homeStatement(content);
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
     footerPayments();
@@ -970,5 +1185,6 @@
     shopListing();
     if (document.body.classList.contains('in-kontakty')) contactPage();
     if (document.body.classList.contains('in-o-nas')) aboutPage();
+    if (document.body.classList.contains('type-index')) homePage();
   });
 })();
