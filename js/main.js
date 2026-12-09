@@ -161,9 +161,81 @@
     if (old) old.remove();
   }
 
+  /* ---------- Produktové karty: vánoční informace o doručení (sezónní 2026) ---------- */
+  /* Po akci smažte tento blok, volání watchXmas() v routeru a sekci 16 v css/main.css. */
+  var LAAV_XMAS = {
+    until: '2026-12-18', // poslední den akce včetně (RRRR-MM-DD), vyhodnocuje se v čase Europe/Prague
+    title: 'Stihnete to pod stromeček'
+  };
+
+  // Dnešní datum (RRRR-MM-DD) v pražském čase bez ohledu na časové pásmo návštěvníka
+  function pragueToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) {
+      return null; // bez podpory Intl raději nic nezobrazíme
+    }
+  }
+
+  function xmasActive() {
+    var today = pragueToday();
+    return !!today && today <= LAAV_XMAS.until; // porovnání RRRR-MM-DD je chronologické
+  }
+
+  function xmasText() {
+    var p = LAAV_XMAS.until.split('-');
+    return 'Objednejte do ' + parseInt(p[2], 10) + '. ' + parseInt(p[1], 10) +
+      '. a zásilku vám doručíme do Vánoc.';
+  }
+
+  function xmasNotices() {
+    if (!xmasActive()) {
+      Array.prototype.forEach.call(document.querySelectorAll('.laav-xmas'), function (n) { n.remove(); });
+      return false;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.product .p-in-in'), function (box) {
+      if (box.querySelector('.laav-xmas')) return;
+      var note = document.createElement('div');
+      note.className = 'laav-xmas';
+      note.innerHTML =
+        '<strong class="laav-xmas__title">' +
+        '<svg class="laav-xmas__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+        '<path d="M2.5 6h11v2.5h-11zM3.5 8.5h9V14h-9zM8 6v8M8 6C6.2 6 4.8 5 5.2 3.8 5.6 2.7 7.4 3.4 8 6zm0 0c1.8 0 3.2-1 2.8-2.2C10.4 2.7 8.6 3.4 8 6z"/>' +
+        '</svg><span></span></strong>' +
+        '<span class="laav-xmas__text"></span>';
+      note.querySelector('.laav-xmas__title span').textContent = LAAV_XMAS.title;
+      note.querySelector('.laav-xmas__text').textContent = xmasText();
+      var name = box.querySelector('.name');
+      if (name && name.parentNode === box) name.insertAdjacentElement('afterend', note);
+      else box.appendChild(note);
+    });
+    return true;
+  }
+
+  // Karty se dotahují i později (slidery, „načíst další“, AJAX filtry) – nové doplníme průběžně
+  function watchXmas() {
+    if (!xmasNotices()) return;
+    var queued = false;
+    var obs = new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        if (!xmasNotices()) obs.disconnect(); // termín uplynul během návštěvy
+      });
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
     footerPayments();
     if (location.pathname.indexOf('/kosik') === 0) watchCart();
+    watchXmas();
   });
 })();
