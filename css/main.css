@@ -1215,7 +1215,7 @@ body :is(.laav-campaign, .laav-story) a.laav-btn { margin-top: 14px; color: #fff
 body .laav-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 96px; }
 body .laav-story__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 64px; background: var(--kt-bg); }
 body .laav-story figure { position: relative; min-height: 600px; margin: 0; }
-body .laav-story figure img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; object-position: 50% 35%; }
+body .laav-story figure img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; object-position: 50% 12%; }
 
 /* Testimonial */
 body .laav-reviews { padding-top: 96px; padding-bottom: 96px; }
