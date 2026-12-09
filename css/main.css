@@ -1458,7 +1458,8 @@ body.type-product .p-to-cart-block .quantity > [class*="-tooltip"] { position: a
 body.type-product .p-to-cart-block .quantity label { display: block; min-width: 44px; width: 52px; height: 100%; }
 body.type-product .p-to-cart-block .quantity input.amount { min-width: 44px; color: var(--kt-text); }
 body.type-product .social-buttons-wrapper .link-icons > * { flex-direction: row !important; height: auto; line-height: 20px; }
-body.type-product .social-buttons-wrapper .link-icons > *::before { font-size: 15px !important; line-height: 20px; }
+body.type-product .social-buttons-wrapper .link-icons > * i[class^="icon-"] { display: inline-block; width: auto; height: auto; margin: 0 6px 0 0; font-size: 15px !important; line-height: 20px; }
+body.type-product .social-buttons-wrapper .link-icons > * i[class^="icon-"]::before { font-size: 15px !important; }
 body.type-product :is(.laav-notes, .laav-specs) > h2, body.type-product .laav-acc summary h2, body.type-product main#content :is(.products-related-header, .products-alternative-header) { letter-spacing: -.01em; }
 body.type-product .laav-specs dl > div { align-items: baseline; }
 
