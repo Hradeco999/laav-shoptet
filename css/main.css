@@ -783,6 +783,8 @@ body.in-kontakty .laav-contact__status--error { border-color: var(--kt-error); c
 
 /* 21. Stránka O nás /o-nas/ (HTML skládá js/main.js, funkce aboutPage). Vše je omezené na body.in-o-nas. */
 body.in-o-nas main#content { max-width: none !important; padding: 0 !important; }
+/* pásy citátu a výzvy jdou přes celou šířku i tam, kde šablona .container zužuje */
+body.in-o-nas #content-wrapper.content-wrapper { width: 100% !important; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
 body.in-o-nas .laav-about-skip { max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; }
 body.in-o-nas .laav-about { max-width: none; margin: 0; padding: 0; color: var(--kt-text); }
 body.in-o-nas .laav-about__wrap { box-sizing: border-box; width: 100%; max-width: 1248px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
@@ -792,7 +794,7 @@ body.in-o-nas .laav-about h2 { font-size: 42px; line-height: 1.15; letter-spacin
 body.in-o-nas .laav-about h2::before,
 body.in-o-nas .laav-about h2::after { content: none; }
 body.in-o-nas .laav-about p { margin: 0; }
-body.in-o-nas .laav-about figure { margin: 0; }
+body.in-o-nas .laav-about figure:where(:not(.laav-about__wrap)) { margin: 0; }
 body.in-o-nas .laav-about img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; object-fit: cover; background: #E9E3D8; }
 body.in-o-nas .laav-about p.laav-about__eyebrow { margin: 0 0 18px; }
 
@@ -810,15 +812,15 @@ body.in-o-nas .laav-about__pair img { aspect-ratio: 3 / 4; }
 body.in-o-nas .laav-about__copy { max-width: 46ch; }
 body.in-o-nas .laav-about__copy h2 { margin-bottom: 28px; }
 body.in-o-nas .laav-about__copy p:not(.laav-about__eyebrow) { margin-top: 16px; font-size: 17px; line-height: 1.7; color: var(--kt-muted); }
-body.in-o-nas .laav-about__copy h2 + p { margin-top: 0 !important; color: var(--kt-text) !important; }
+body.in-o-nas .laav-about__copy h2 + p { margin-top: 0 !important; }
 
 /* C. filozofie */
 body.in-o-nas .laav-about__quote { background: #EEEAE1; padding: 128px 0; }
 body.in-o-nas .laav-about__quote blockquote { margin: 0 auto; padding-top: 0; padding-bottom: 0; border: 0; background: none; text-align: center; quotes: none; }
 body.in-o-nas .laav-about__quote blockquote::before,
 body.in-o-nas .laav-about__quote blockquote::after { content: none; }
-body.in-o-nas .laav-about__quote p { max-width: 22ch; margin: 0 auto; font-size: 52px; font-style: normal; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; color: var(--kt-text); }
-body.in-o-nas .laav-about__quote p span { display: block; }
+body.in-o-nas .laav-about__quote p { max-width: 1000px; margin: 0 auto; font-size: 52px; font-style: normal; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; color: var(--kt-text); }
+body.in-o-nas .laav-about__quote p span { display: block; text-wrap: balance; }
 
 /* D. ingredience: text vlevo, fotka vpravo (na mobilu fotka nahoře) */
 body.in-o-nas .laav-about__craft { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 96px; align-items: center; padding-top: 128px; padding-bottom: 128px; }
@@ -880,7 +882,7 @@ body.in-o-nas .laav-about__cta img { position: absolute; inset: 0; height: 100%;
   body.in-o-nas .laav-about__cta img { position: static; height: auto; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 767px) {
-  body.in-o-nas .laav-about__wrap { padding-left: 20px; padding-right: 20px; }
+  body.in-o-nas .laav-about__wrap { padding-left: 28px; padding-right: 28px; }
   body.in-o-nas .laav-about__intro { padding-top: 24px; padding-bottom: 32px; }
   body.in-o-nas .laav-about p.laav-about__eyebrow { margin-bottom: 14px; font-size: 11px; }
   body.in-o-nas .laav-about__intro h1 { font-size: 38px; line-height: 1.12; }
@@ -905,7 +907,7 @@ body.in-o-nas .laav-about__cta img { position: absolute; inset: 0; height: 100%;
   body.in-o-nas .laav-about__values svg { grid-row: span 2; margin: 0; }
   body.in-o-nas .laav-about__values h3 { margin-bottom: 4px; text-align: left; }
   body.in-o-nas .laav-about__values li p { max-width: none; margin: 0; }
-  body.in-o-nas .laav-about__cta-copy { padding: 64px 20px; }
+  body.in-o-nas .laav-about__cta-copy { padding: 64px 28px; }
   body.in-o-nas .laav-about__cta h2 { font-size: 36px; }
   body.in-o-nas .laav-about__actions { flex-direction: column; align-items: stretch; }
   body.in-o-nas .laav-about__btn { width: 100%; }
