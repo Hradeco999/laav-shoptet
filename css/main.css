@@ -1371,7 +1371,7 @@ body.type-product .p-short-description .laav-character li { margin: 0; padding: 
 body.type-product .p-short-description .laav-character li::before { content: none; }
 
 /* nákupní sekce */
-body.type-product #product-detail-form { margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--kt-line); }
+body.type-product #product-detail-form { margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--kt-line); }
 body.type-product .p-price-wrapper, body.type-product .p-final-price-wrapper { margin: 0; padding: 0; text-align: left; border: 0; }
 body.type-product .p-final-price-wrapper .price-final { margin: 0; font-size: 30px; line-height: 1.25; color: var(--kt-text); }
 body.type-product .p-price-wrapper :is(.price-additional, .price-measure, .unit-price) { margin: 2px 0 0; font-size: 13px; color: var(--kt-muted); }
@@ -1448,6 +1448,20 @@ body.type-product .laav-story--compact h2 { font-size: 32px; }
 body.type-product main#content :is(.products-related-header, .products-alternative-header) { margin: 64px 0 32px; padding: 0; font-size: 32px; line-height: 1.2; text-align: center; color: var(--kt-text); border: 0; }
 body.type-product main#content :is(.products-related-header, .products-alternative-header)::before, body.type-product main#content :is(.products-related-header, .products-alternative-header)::after { content: none; }
 
+/* doladění vůči šabloně */
+body.type-product .p-detail-inner-header h1, body.type-product .p-detail-inner-header-mobile .h1 { font-family: var(--font-main) !important; font-weight: 400 !important; }
+body.type-product .p-image .flags .flag:not(.flag-discount) { width: max-content !important; min-width: 0; }
+body.type-product .p-thumbnail img { width: 100% !important; height: 100% !important; max-width: none !important; margin: 0; padding: 0; }
+body.type-product #product-detail-form .p-variants-block, body.type-product #product-detail-form .p-price-wrapper { margin: 0 !important; }
+body.type-product #product-detail-form .p-variants-block:not(:has(select, input, .variant-list)) { display: none; }
+body.type-product .p-to-cart-block .quantity > [class*="-tooltip"] { position: absolute; width: 0; height: 0; }
+body.type-product .p-to-cart-block .quantity label { display: block; min-width: 44px; width: 52px; height: 100%; }
+body.type-product .p-to-cart-block .quantity input.amount { min-width: 44px; color: var(--kt-text); }
+body.type-product .social-buttons-wrapper .link-icons > * { flex-direction: row !important; height: auto; line-height: 20px; }
+body.type-product .social-buttons-wrapper .link-icons > *::before { font-size: 15px !important; line-height: 20px; }
+body.type-product :is(.laav-notes, .laav-specs) > h2, body.type-product .laav-acc summary h2, body.type-product main#content :is(.products-related-header, .products-alternative-header) { letter-spacing: -.01em; }
+body.type-product .laav-specs dl > div { align-items: baseline; }
+
 /* mobilní lišta s košíkem */
 .laav-sticky { display: none; }
 @media (max-width: 767px) {
@@ -1480,7 +1494,7 @@ body.type-product main#content :is(.products-related-header, .products-alternati
   body.type-product .laav-facts > div { padding: 0 10px; }
   body.type-product .laav-facts dd { font-size: 14px; }
   body.type-product .benefit-banners-full-width { padding: 32px 0 !important; }
-  body.type-product .laav-notes { margin: 48px -16px 0; padding: 40px 16px; }
+  body.type-product .laav-notes { margin-top: 48px; padding: 40px 8px; }
   body.type-product .laav-notes dl > div { padding: 0 8px; }
   body.type-product .laav-notes dd { font-size: 15px; }
   body.type-product :is(.laav-notes, .laav-specs) > h2 { margin-bottom: 24px; font-size: 26px; }
