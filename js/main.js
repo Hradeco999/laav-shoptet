@@ -880,7 +880,7 @@
     [/výrob/i, '<path d="M8 12.500V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500a1.500 1.500 0 0 1 3 0V11m0-5a1.500 1.500 0 0 1 3 0v8c0 4-2.500 7-6 7-2.700 0-4-1.200-5.500-3.700L3.700 13a1.500 1.500 0 0 1 2.500-1.500L8 14"/>']
   ];
   function benefitIcons() {
-    qa('.benefitBanner:is(.position--benefitCategory, .position--benefitHomepage) .benefitBanner__item').forEach(function (item) {
+    qa('.benefitBanner:is(.position--benefitCategory, .position--benefitHomepage, .position--benefitProduct) .benefitBanner__item').forEach(function (item) {
       var pic = q('.benefitBanner__picture', item);
       var title = q('.benefitBanner__title', item);
       if (!pic || !title || q('svg', pic)) return;
@@ -898,7 +898,7 @@
     var body = document.body.classList;
     if (body.contains('type-category')) { categoryPage(content); benefitIcons(); }
     if (body.contains('type-search')) { searchPage(content); benefitIcons(); }
-    if (body.contains('type-index')) benefitIcons();
+    if (body.contains('type-index') || body.contains('type-product')) benefitIcons();
   }
 
   function drawerEvents() {
@@ -1164,6 +1164,276 @@
     homeStatement(content);
   }
 
+  /* ---------- Drobečková navigace (styly: sekce 24 v css/main.css) ---------- */
+  // Nativní BreadcrumbList Shoptetu zůstává. Texty se nemění, typ produktu se jen vizuálně skryje.
+  var PRODUCT_TYPE_RE = /^(.*?\S)(\s+[-–—]\s+)(vonná svíčka|difuzér do auta|dárkový set(?:\s.*)?)\s*$/i;
+
+  function breadcrumbs() {
+    var nav = q('.breadcrumbs');
+    if (!nav || nav.getAttribute('data-laav')) return;
+    var items = qa(':scope > [itemprop="itemListElement"]', nav);
+    if (!items.length) return;
+    nav.setAttribute('data-laav', '1');
+    nav.setAttribute('role', 'navigation');
+    nav.setAttribute('aria-label', 'Drobečková navigace');
+    var last = items[items.length - 1];
+    var parent = items[items.length - 2];
+    var name = q('[itemprop="name"]', last) || last;
+    last.classList.add('laav-crumb-current');
+    name.setAttribute('aria-current', 'page');
+    if (parent) parent.classList.add('laav-crumb-parent');
+
+    // zkrácení jen tehdy, když typ produktu říká už nadřazená kategorie
+    var m = document.body.classList.contains('type-product') && !name.children.length && name.textContent.match(PRODUCT_TYPE_RE);
+    if (m) {
+      var above = items.slice(0, -1).map(function (i) { return i.textContent; }).join(' ');
+      var needle = /svíčk/i.test(m[3]) ? /svíčk/i : (/difuz/i.test(m[3]) ? /difuz/i : /dárk/i);
+      if (needle.test(above)) {
+        name.textContent = m[1];
+        name.appendChild(el('span', 'laav-vh', m[2] + m[3]));
+      }
+    }
+
+    // mobil: když se cesta nevejde na řádek, zůstane jen návrat do nadřazené úrovně
+    function fit() {
+      nav.classList.remove('laav-crumbs--compact');
+      if (!parent || window.innerWidth > 767) return;
+      var top = items[0].getBoundingClientRect().top;
+      var wraps = items.some(function (i) { return i.getBoundingClientRect().top - top > 6 || i.getBoundingClientRect().height > 30; });
+      if (wraps) nav.classList.add('laav-crumbs--compact');
+    }
+    var queued = false;
+    window.addEventListener('resize', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; fit(); });
+    });
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+
+  /* ---------- Produktový detail (styly: sekce 25 v css/main.css) ---------- */
+  // Data, galerie, varianty a košík zůstávají nativní. Popis z administrace se jen rozdělí do bloků
+  // podle nadpisů „Vonné tóny“, „Charakteristika“ a „Jak pečovat / používat“. Nerozpoznaný text zůstává v popisu.
+  function textLines(root) {
+    var clone = root.cloneNode(true);
+    qa('h4:first-child', clone).forEach(function (h) { if (/detailní popis/i.test(h.textContent)) h.remove(); });
+    qa('br', clone).forEach(function (b) { b.replaceWith('\n'); });
+    qa('p, div, h2, h3, h4, h5', clone).forEach(function (b) { b.append('\n\n'); });
+    return clone.textContent.replace(/ /g, ' ').split('\n').map(function (l) { return l.trim(); });
+  }
+
+  function parseDescription(root) {
+    // bohatší obsah (odkazy, obrázky, tabulky, seznamy) se nerozebírá
+    if (!root || q('a[href], img, table, iframe, video, ul, ol', root)) return null;
+    var out = { notes: [], specs: [], care: [], rest: [] };
+    var mode = 'rest';
+    textLines(root).forEach(function (line) {
+      var m;
+      if (/^vonn[éý] t[oó]ny\s*:?$/i.test(line)) { mode = 'notes'; return; }
+      if (/^charakteristika\s*:?$/i.test(line)) { mode = 'specs'; return; }
+      if (line.length < 60 && /^(jak (pečovat|používat|se starat)|návod|péče o|bezpečnost|upozornění\s*:?$)/i.test(line)) {
+        mode = 'care';
+        out.care.push({ title: line.replace(/\s*:$/, ''), lines: [] });
+        return;
+      }
+      if (mode === 'care') { out.care[out.care.length - 1].lines.push(line); return; }
+      if (mode === 'notes' || mode === 'specs') {
+        if (!line) return;
+        m = mode === 'notes' ? line.match(/^(hlava|srdce|základ)\s*:\s*(.+)$/i) : line.match(/^([^:]{2,30}):\s*(.+)$/);
+        if (m) { out[mode].push([m[1], m[2]]); return; }
+        mode = 'rest';
+      }
+      out.rest.push(line);
+    });
+    return out;
+  }
+
+  function paragraphs(lines) {
+    var box = el('div', 'laav-acc__body');
+    lines.join('\n').split(/\n{2,}/).forEach(function (t) {
+      if (t.trim()) box.appendChild(el('p', '', nbsp(t.trim()).replace(/\n/g, ' ')));
+    });
+    return box;
+  }
+
+  function accordion(title, body, open) {
+    var d = el('details', 'laav-acc__item');
+    var s = el('summary');
+    s.appendChild(el('h2', '', title));
+    d.appendChild(s);
+    d.appendChild(body);
+    if (open) d.open = true;
+    return d;
+  }
+
+  function capitalize(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  function productTitle(node) {
+    var m = node && !node.children.length && node.textContent.trim().match(PRODUCT_TYPE_RE);
+    if (!m) return;
+    node.textContent = m[1];
+    var type = el('span', 'laav-title-type');
+    type.appendChild(el('span', 'laav-vh', m[2]));
+    type.appendChild(document.createTextNode(m[3]));
+    node.appendChild(type);
+  }
+
+  function scentCharacter(box) {
+    var tag = box && qa('strong, b', box).filter(function (n) { return n.textContent.indexOf('•') !== -1; })[0];
+    if (!tag) return;
+    var words = tag.textContent.split('•').map(function (w) { return capitalize(w.trim().toLocaleLowerCase('cs')); }).filter(Boolean);
+    var list = el('ul', 'laav-character');
+    words.forEach(function (w) { list.appendChild(el('li', '', w)); });
+    while (tag.nextSibling && tag.nextSibling.nodeName === 'BR') tag.nextSibling.remove();
+    tag.remove();
+    box.insertBefore(list, box.firstChild);
+  }
+
+  function keyFacts(specs) {
+    var picked = [/^(hmotnost|objem)/i, /^(doba hoření|výdrž)/i, /^(knot|složení)/i].map(function (re) {
+      return specs.filter(function (s) { return re.test(s[0]); })[0];
+    }).filter(Boolean);
+    if (!picked.length) return null;
+    var dl = el('dl', 'laav-facts');
+    picked.forEach(function (s) {
+      var row = el('div');
+      row.appendChild(el('dt', '', s[0]));
+      row.appendChild(el('dd', '', capitalize(s[1])));
+      dl.appendChild(row);
+    });
+    return dl;
+  }
+
+  function fragranceProfile(notes) {
+    if (!notes.length) return null;
+    var section = el('section', 'laav-notes');
+    section.appendChild(el('h2', '', 'Vonné tóny'));
+    var dl = el('dl');
+    notes.forEach(function (n) {
+      var col = el('div');
+      col.appendChild(el('dt', '', capitalize(n[0].toLocaleLowerCase('cs'))));
+      var dd = el('dd');
+      n[1].split('•').forEach(function (v) { if (v.trim()) dd.appendChild(el('span', '', capitalize(v.trim()))); });
+      col.appendChild(dd);
+      dl.appendChild(col);
+    });
+    section.appendChild(dl);
+    return section;
+  }
+
+  // mobilní lišta jen přeposílá klik na nativní tlačítko, takže množství, varianty i měření zůstávají
+  function stickyBuy(detail) {
+    var button = q('#product-detail-form .add-to-cart-button', detail);
+    if (!button || button.disabled || !('IntersectionObserver' in window)) return;
+    var bar = el('div', 'laav-sticky');
+    var info = el('div', 'laav-sticky__info');
+    var h1 = q('.p-detail-inner-header h1', detail);
+    var title = h1 && (h1.firstChild ? h1.firstChild.textContent : h1.textContent).trim();
+    info.appendChild(el('span', 'laav-sticky__name', title || ''));
+    var price = el('span', 'laav-sticky__price');
+    info.appendChild(price);
+    var cta = el('button', 'laav-sticky__btn', 'Do košíku');
+    cta.type = 'button';
+    cta.addEventListener('click', function () {
+      if (q('#product-detail-form .p-variants-block :is(select, input[type="radio"])', detail)) button.scrollIntoView({ block: 'center' });
+      button.click();
+    });
+    bar.appendChild(info);
+    bar.appendChild(cta);
+    document.body.appendChild(bar);
+    var passed = false, footerSeen = false;
+    function update() {
+      var node = q('.p-final-price-wrapper .price-final', detail) || q('.price-final', detail);
+      var holder = node && (q('.price-final-holder:not(.no-display):not(.hidden)', node) || node);
+      if (holder) setText(price, holder.textContent.trim());
+      var on = passed && !footerSeen;
+      bar.classList.toggle('is-visible', on);
+      document.body.classList.toggle('laav-has-sticky', on);
+    }
+    new IntersectionObserver(function (e) {
+      passed = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      update();
+    }).observe(button);
+    var footer = document.getElementById('footer');
+    if (footer) new IntersectionObserver(function (e) { footerSeen = e[0].isIntersecting; update(); }).observe(footer);
+  }
+
+  function productPage() {
+    var detail = q('.p-detail');
+    var inner = detail && q(':scope > .p-detail-inner', detail);
+    if (!inner || detail.getAttribute('data-laav')) return;
+    detail.setAttribute('data-laav', '1');
+
+    productTitle(q('.p-detail-inner-header h1', inner));
+    productTitle(q('.p-detail-inner-header-mobile .h1', inner));
+    scentCharacter(q('.p-short-description', inner));
+    qa('.p-price-wrapper *', inner).forEach(function (n) {
+      if (!n.children.length && /^měrná cena\s*:?$/i.test(n.textContent.trim())) n.classList.add('laav-off');
+    });
+
+    var tabs = q(':scope > .p-detail-full-width', detail);
+    var source = tabs && q('#description .basic-description', tabs);
+    var data = parseDescription(source);
+
+    var form = document.getElementById('product-detail-form');
+    var facts = data && keyFacts(data.specs);
+    if (facts && form) form.insertAdjacentElement('afterend', facts);
+
+    var anchor = q(':scope > .benefit-banners-full-width', detail) || inner;
+    function place(node) {
+      if (!node) return;
+      anchor.insertAdjacentElement('afterend', node);
+      anchor = node;
+    }
+    if (data) place(fragranceProfile(data.notes));
+
+    if (source) {
+      var more = el('div', 'laav-more-info');
+      var acc = el('div', 'laav-acc');
+      var structured = data && (data.notes.length || data.specs.length || data.care.length);
+      if (data && data.specs.length) {
+        var specs = el('section', 'laav-specs');
+        specs.appendChild(el('h2', '', 'Charakteristika'));
+        var dl = el('dl');
+        data.specs.forEach(function (s) {
+          var row = el('div');
+          row.appendChild(el('dt', '', s[0]));
+          row.appendChild(el('dd', '', nbsp(capitalize(s[1]))));
+          dl.appendChild(row);
+        });
+        specs.appendChild(dl);
+        more.appendChild(specs);
+      }
+      if (structured) {
+        if (data.rest.join('').trim()) acc.appendChild(accordion('Popis produktu', paragraphs(data.rest), false));
+        data.care.forEach(function (c) { acc.appendChild(accordion(c.title, paragraphs(c.lines), false)); });
+        source.remove();
+      } else {
+        qa(':scope > h4:first-child', source).forEach(function (h) { h.remove(); });
+        source.classList.add('laav-acc__body');
+        acc.appendChild(accordion('Popis produktu', source, true));
+      }
+      var discussion = q('#productDiscussion', tabs);
+      if (discussion) {
+        discussion.classList.remove('tab-pane', 'fade');
+        discussion.classList.add('laav-acc__body');
+        acc.appendChild(accordion('Diskuze', discussion, false));
+      }
+      more.appendChild(acc);
+      if (!q('.laav-specs', more)) more.classList.add('laav-more-info--single');
+      place(more);
+      tabs.classList.add('laav-off');
+    }
+
+    var story = homeStory();
+    story.classList.remove('laav-wrap');
+    story.classList.add('laav-story--compact');
+    place(story);
+
+    stickyBuy(detail);
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
     footerPayments();
@@ -1174,5 +1444,7 @@
     if (document.body.classList.contains('in-kontakty')) contactPage();
     if (document.body.classList.contains('in-o-nas')) aboutPage();
     if (document.body.classList.contains('type-index')) homePage();
+    breadcrumbs();
+    if (document.body.classList.contains('type-product')) productPage();
   });
 })();
