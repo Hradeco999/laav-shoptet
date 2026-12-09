@@ -1266,6 +1266,7 @@ body .laav-statement a.laav-btn:hover { color: #111; background-color: #E9E3D8; 
   body .laav-campaign > div { max-width: 688px; justify-self: center; width: 100%; padding: 56px 24px; }
   body .laav-story { max-width: 688px; padding-bottom: 72px; }
   body .laav-story figure { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  body .laav-story figure img { object-position: 50% 6%; }
   body .laav-story__copy { padding: 40px; }
   body .laav-reviews { padding-top: 72px; padding-bottom: 72px; }
   body .laav-reviews ul { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: 0 auto; }
