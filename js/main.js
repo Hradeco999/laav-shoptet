@@ -447,7 +447,7 @@
 
       '<section class="laav-about__story laav-about__wrap" aria-labelledby="laav-about-story">' +
         '<div class="laav-about__pair">' +
-          '<figure>' + img(GALLERY + 'Prodej%20-%20LAAV%20candles.jpg', 644, 860, 'Muž v čepici LAAV chystá svíčky na prodejním stánku') + '</figure>' +
+          '<figure>' + img(ASSETS + 'img/laav-candles-vadim.webp', 1749, 2336, 'Muž v čepici LAAV chystá svíčky na prodejním stánku') + '</figure>' +
           '<figure>' + img(GALLERY + 'Trh%20-%20LAAV%20candles.jpg', 644, 860, 'Řady vonných svíček LAAV na stole během trhu') + '</figure>' +
         '</div>' +
         '<div class="laav-about__copy">' +
@@ -1108,7 +1108,7 @@
         '<p>Od roku 2023 vytváříme vůně s důrazem na poctivé řemeslo, kvalitní ingredience a nadčasový design.</p>' +
         '<a class="laav-btn" href="/o-nas/"><span>Náš příběh</span>' + ARROW + '</a>' +
       '</div>' +
-      '<figure><img src="/user/documents/upload/gallery/Prodej%20-%20LAAV%20candles.jpg" width="644" height="860"' +
+      '<figure><img src="' + ASSETS + 'img/laav-candles-vadim.webp" width="1749" height="2336"' +
         ' loading="lazy" decoding="async" alt="Muž v čepici LAAV chystá svíčky na prodejním stánku"></figure>');
     return section;
   }
