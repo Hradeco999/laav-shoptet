@@ -288,7 +288,6 @@
     var original = form.parentElement;
     header.className = 'laav-contact__intro';
     h1.textContent = 'Jsme tu pro vás.';
-    h1.insertAdjacentHTML('beforebegin', '<p class="laav-contact__eyebrow">Kontaktujte nás</p>');
     h1.insertAdjacentHTML('afterend', '<p class="laav-contact__lead">S výběrem vůně i vaší objednávkou vám rádi pomůžeme.</p>');
 
     var grid = document.createElement('div');
@@ -438,7 +437,6 @@
 
     header.className = 'laav-about__intro laav-about__wrap';
     h1.textContent = 'Vytváříme atmosféru, která vás doprovází.';
-    h1.insertAdjacentHTML('beforebegin', '<p class="laav-about__eyebrow">Náš příběh</p>');
     h1.insertAdjacentHTML('afterend', nbsp('<p class="laav-about__lead">LAAV není jen o svíčkách nebo difuzérech. Je to o pocitu, který si nesete s sebou – ať už zrovna odpočíváte doma, nebo jste na cestách.</p>'));
 
     var html =
@@ -453,7 +451,6 @@
           '<figure>' + img(GALLERY + 'Trh%20-%20LAAV%20candles.jpg', 644, 860, 'Řady vonných svíček LAAV na stole během trhu') + '</figure>' +
         '</div>' +
         '<div class="laav-about__copy">' +
-          '<p class="laav-about__eyebrow">01 / Náš příběh</p>' +
           '<h2 id="laav-about-story">Vše začalo v roce 2023.</h2>' +
           '<p>V naší malé dílně jsme si dali za cíl vnést do každodenních chvil trochu víc klidu a čistoty.</p>' +
           '<p>Věříme, že kvalitní vůně dokáže proměnit náladu v místnosti i v interiéru auta.</p>' +
@@ -467,7 +464,6 @@
 
       '<section class="laav-about__craft laav-about__wrap" aria-labelledby="laav-about-craft">' +
         '<div class="laav-about__copy">' +
-          '<p class="laav-about__eyebrow">02 / Naše ingredience</p>' +
           '<h2 id="laav-about-craft">Čisté složení pro váš prostor.</h2>' +
           '<dl class="laav-about__facts">' +
             '<div><dt>Vosk</dt><dd>Pro naše svíčky používáme přírodní kokosový vosk z Anglie.</dd></div>' +
@@ -518,12 +514,8 @@
   // Po každém AJAX překreslení Shoptetu se vše doplní znovu (funkce shopRefresh je idempotentní).
 
   // Jediné redakční texty, které Shoptet nemá kam uložit. Klíč = poslední část adresy kategorie.
-  // Eyebrow lze přepsat i v administraci odstavcem s třídou „laav-eyebrow“ v popisu kategorie.
   var LAAV_CATEGORY_COPY = {
-    // eyebrow: '' = kategorie bez drobného popisku nad nadpisem
-    'vanocni-darky': { eyebrow: '', all: 'Všechny dárky' },
-    'darky-pro-ni': { eyebrow: '' },
-    'darky-pro-nej': { eyebrow: '' }
+    'vanocni-darky': { all: 'Všechny dárky' }
   };
 
   function q(sel, root) { return (root || document).querySelector(sel); }
@@ -637,10 +629,6 @@
     top.setAttribute('data-laav', '1');
     var h1 = q('h1', top);
     var perex = q('.category-perex', top);
-    var key = tree.path.split('/').filter(Boolean).pop();
-    var own = perex && q('p.laav-eyebrow', perex);
-    var eyebrow = own ? own.textContent.trim() : ((LAAV_CATEGORY_COPY[key] || {}).eyebrow ?? tree.parent);
-    if (h1 && eyebrow) h1.parentNode.insertBefore(el('p', 'laav-eyebrow-line', eyebrow), h1);
 
     if (perex) {
       var first = null;
@@ -977,9 +965,8 @@
     'difuzery-do-auta': { text: 'Vůně, která vás doprovází.', cta: 'Objevte difuzéry' }
   };
 
-  function sectionHead(eyebrow, title, lead) {
+  function sectionHead(title, lead) {
     var head = el('div', 'laav-head laav-wrap');
-    if (eyebrow) head.appendChild(el('p', 'laav-eyebrow-line', eyebrow));
     head.appendChild(el('h2', '', nbsp(title)));
     if (lead) head.appendChild(el('p', 'laav-lead', nbsp(lead)));
     return head;
@@ -1024,7 +1011,7 @@
     qa(':scope > .products-wrapper', content).forEach(function (wrap, i) {
       var title = wrap.previousElementSibling;
       if (title && title.classList.contains('homepage-group-title')) {
-        content.insertBefore(sectionHead(i ? '' : 'Oblíbené vůně', title.textContent.trim(), i ? '' : 'Objevte favority našich zákazníků.'), title);
+        content.insertBefore(sectionHead(title.textContent.trim(), i ? '' : 'Objevte favority našich zákazníků.'), title);
         title.classList.add('laav-off');
       }
       var list = q(':scope > .products', wrap);
@@ -1071,7 +1058,7 @@
     if (!items.length) return null;
 
     var section = el('section', 'laav-reviews laav-wrap');
-    section.appendChild(sectionHead('Zkušenosti zákazníků', 'Říkají o nás'));
+    section.appendChild(sectionHead('Říkají o nás'));
     var ul = el('ul');
     items.forEach(function (r) {
       var li = el('li');
@@ -1117,7 +1104,6 @@
     section.setAttribute('aria-labelledby', 'laav-story-title');
     section.innerHTML = nbsp(
       '<div class="laav-story__copy">' +
-        '<p class="laav-eyebrow-line">Poznejte LAAV candles</p>' +
         '<h2 id="laav-story-title">Vůně s vlastním příběhem.</h2>' +
         '<p>Od roku 2023 vytváříme vůně s důrazem na poctivé řemeslo, kvalitní ingredience a nadčasový design.</p>' +
         '<a class="laav-btn" href="/o-nas/"><span>Náš příběh</span>' + ARROW + '</a>' +
@@ -1135,9 +1121,7 @@
     if (!head) return;
     var h2 = el('h2', '', head.textContent.trim());
     box.replaceChild(h2, head);
-    box.insertBefore(el('p', 'laav-eyebrow-line', 'Design, který voní.'), h2);
     qa('p', box).forEach(function (p) {
-      if (p.classList.contains('laav-eyebrow-line')) return;
       if (!p.textContent.trim()) p.remove();
     });
     var cta = link('laav-btn', '/vonne-svicky/', '');
