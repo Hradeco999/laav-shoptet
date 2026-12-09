@@ -193,6 +193,28 @@
       '. a zásilku vám doručíme do Vánoc.';
   }
 
+  // Na mobilu jsou hlavička i promo banner Shoptetu „fixed“ – banner posuneme pod lištu,
+  // aby ji nepřekrýval, a při scrollu ho necháme dosednout těsně pod hlavičku
+  function xmasDock(bar, header) {
+    var msg = document.querySelector('.site-msg');
+    if (!msg) return;
+    function sync() {
+      if (getComputedStyle(msg).position !== 'fixed') { msg.style.top = ''; return; }
+      // offsetHeight: hlavička se při scrollu schovává transformací, její rect by kolísal
+      msg.style.top = Math.max(header.offsetHeight, bar.getBoundingClientRect().bottom) + 'px';
+    }
+    var queued = false;
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; sync(); });
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    sync();
+  }
+
   function xmasBar() {
     var old = document.getElementById('laav-xmas-bar');
     if (!xmasActive()) { if (old) old.remove(); return; }
@@ -213,6 +235,7 @@
     bar.querySelector('.laav-xmas-bar__title span').textContent = LAAV_XMAS.title;
     bar.querySelector('.laav-xmas-bar__text').textContent = xmasText();
     header.insertAdjacentElement('afterend', bar);
+    xmasDock(bar, header);
   }
 
   /* ---------- Router ---------- */
