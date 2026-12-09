@@ -215,10 +215,55 @@
     header.insertAdjacentElement('afterend', bar);
   }
 
+  /* ---------- Produktové karty: plynulé prolnutí fotek při hoveru ---------- */
+  // Shoptet při najetí okamžitě vymění src obrázku (.swap-image). Těsně před výměnou
+  // vložíme kopii původní fotky a necháme ji pomalu zprůhlednit (viz CSS sekce 19).
+  function swapFade() {
+    if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var FADE = 800;
+    function ghostFor(host) {
+      var img = host.querySelector('.swap-image');
+      if (!img || !img.getAttribute('data-next') || !img.parentElement) return;
+      Array.prototype.forEach.call(img.parentElement.querySelectorAll('.laav-swap-ghost'), function (g) { g.remove(); });
+      var ghost = document.createElement('img');
+      ghost.className = 'laav-swap-ghost';
+      ghost.alt = '';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.src = img.currentSrc || img.src;
+      ghost.style.cssText = 'top:' + img.offsetTop + 'px;left:' + img.offsetLeft + 'px;width:' + img.offsetWidth + 'px;height:' + img.offsetHeight + 'px';
+      img.insertAdjacentElement('afterend', ghost);
+      function start() {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            ghost.classList.add('is-fading');
+            setTimeout(function () { ghost.remove(); }, FADE + 100);
+          });
+        });
+      }
+      // Shoptet src vymění hned po této události; počkáme, až je nová fotka načtená
+      setTimeout(function () {
+        if (img.complete) { start(); return; }
+        var done = false;
+        var go = function () { if (done) return; done = true; start(); };
+        img.addEventListener('load', go, { once: true });
+        setTimeout(go, 1500);
+      }, 0);
+    }
+    function onMove(e) {
+      var host = e.target.closest && e.target.closest('.swap-images');
+      if (!host) return;
+      if (e.relatedTarget && host.contains(e.relatedTarget)) return;
+      ghostFor(host);
+    }
+    document.addEventListener('mouseover', onMove, true);
+    document.addEventListener('mouseout', onMove, true);
+  }
+
   /* ---------- Router ---------- */
   onReady(function () {
     footerPayments();
     if (location.pathname.indexOf('/kosik') === 0) watchCart();
     xmasBar();
+    swapFade();
   });
 })();
