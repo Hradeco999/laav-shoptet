@@ -61,7 +61,7 @@
 
   /* ---------- Data z nativního menu ---------- */
   function readMenu() {
-    return qa('#navigation .navigation-in > ul > li').map(function (li) {
+    return qa('#navigation .navigation-in > ul:not(.navigationActions) > li').map(function (li) {
       var link = q(':scope > a', li);
       if (!link || (link.getAttribute('href') || '#').charAt(0) === '#') return null;
       return {
