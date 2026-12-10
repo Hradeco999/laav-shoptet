@@ -1242,7 +1242,7 @@ body a.laav-reviews__source:focus-visible { outline: 2px solid var(--kt-gold); o
 body.type-index .welcome-wrapper.laav-statement { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 112px 24px; text-align: center; background: #111; }
 /* vosková kresba: opakující se dlaždice 460 px pod textem */
 body.type-index .welcome-wrapper.laav-statement { position: relative; isolation: isolate; }
-body.type-index .welcome-wrapper.laav-statement::before { content: ''; position: absolute; z-index: -1; inset: 0; display: block; background: url('../img/vosk-tile-white.svg') repeat center top / 460px 460px; opacity: .15; pointer-events: none; }
+body.type-index .welcome-wrapper.laav-statement::before { content: ''; position: absolute; z-index: -1; inset: 0; display: block; background: url('../img/vosk-tile-white.svg') repeat center top / 460px 460px; opacity: .1; pointer-events: none; }
 @media (max-width: 767px) {
   body.type-index .welcome-wrapper.laav-statement::before { background-size: 340px 340px; }
 }
