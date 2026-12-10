@@ -271,3 +271,9 @@ body.in-kosik .lc-empty h2 { margin: 18px 0 10px; font-size: 28px; font-weight: 
 @media (max-width: 359.98px) {
   body.in-kosik #continue-order-button { font-size: 13px; letter-spacing: 0; white-space: normal; text-align: center; }
 }
+
+/* mobil: indikátor kroků v dalších krocích má stejné odsazení jako v košíku */
+@media (max-width: 767.98px) {
+  body.ordering-process:not(.in-kosik) .cart-inner { padding-top: 0 !important; }
+  body.ordering-process:not(.in-kosik) ol.cart-header { padding-left: 16px !important; padding-right: 16px !important; }
+}
