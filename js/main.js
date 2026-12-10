@@ -1152,6 +1152,14 @@
     }
     // sezónní kampaň: banner z administrace s obsahem .laav-campaign (vypnutím banneru sekce zmizí)
     qa('.laav-campaign', content).forEach(function (campaign) {
+      // výměna jen této fotky; po nahrání jiné fotky v administraci se nic nepřepisuje
+      var xmas = q('figure img[src*="181_pro-ni-set-1-1"], figure img[src*="x-mass-gift_img"]', campaign);
+      if (xmas) {
+        campaign.classList.add('laav-campaign--xmas');
+        xmas.width = 1260;
+        xmas.height = 812;
+        xmas.src = ASSETS + 'img/x-mass-gift_img.webp';
+      }
       var a = q('a[href]', campaign);
       if (a) {
         a.classList.add('laav-btn');
