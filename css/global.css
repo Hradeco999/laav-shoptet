@@ -69,7 +69,7 @@ body.laav-global .navigation-buttons [data-target="cart"]:not(.full) .icon-cart 
   body.laav-global .laav-mega li .laav-ico { width: 16px; height: 16px; color: var(--kt-gold-text); opacity: .45; transition: opacity .2s ease, transform .2s ease; }
   body.laav-global .laav-mega li a:is(:hover, :focus-visible, [aria-current]) .laav-ico { opacity: 1; transform: translateX(4px); }
   body.laav-global .laav-mega a:focus-visible { outline: 2px solid var(--kt-gold); outline-offset: 2px; }
-  body.laav-global #header .laav-mega a.laav-mega__all { display: inline-block; margin-top: 18px; padding-bottom: 3px; font-size: 14px; border-bottom: 1px solid var(--kt-text); }
+  body.laav-global #header .laav-mega a.laav-mega__all { display: inline-block; margin-top: 12px; padding: 6px 0 3px; font-size: 14px; border-bottom: 1px solid var(--kt-text); }
   body.laav-global #header .laav-mega a.laav-mega__all:hover { color: var(--kt-gold-text); border-color: var(--kt-gold); }
   body.laav-global .laav-mega__media { display: flex; flex-direction: column; justify-self: end; width: 100%; max-width: 620px; margin: 0; }
   body.laav-global .laav-mega__media img { width: 100%; height: 300px; object-fit: cover; background: var(--kt-bg); }
