@@ -1205,6 +1205,8 @@ body .laav-campaign { display: grid; grid-template-columns: minmax(0, 7fr) minma
 body .laav-campaign:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 body .laav-campaign figure { position: relative; min-height: 540px; margin: 0; }
 body .laav-campaign figure img { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; max-width: none; margin: 0; object-fit: cover; object-position: 50% 62%; }
+/* vánoční fotka na šířku se zobrazí celá; ostatní kampaně si nechávají obecný ořez výše */
+body .laav-campaign.laav-campaign--xmas figure { min-height: 0; aspect-ratio: 1260 / 812; align-self: center; }
 body .laav-campaign > div { align-self: center; box-sizing: border-box; max-width: 600px; padding: 72px 64px; }
 body :is(.laav-campaign, .laav-story) p:not(.laav-eyebrow-line) { max-width: 40ch; margin: 18px 0 0; font-size: 17px; line-height: 1.65; color: var(--kt-muted); }
 body .laav-campaign:not(:has(figure)) p { margin-left: auto; margin-right: auto; }
