@@ -43,6 +43,10 @@ body.laav-global .navigation-buttons [data-target="cart"]:not(.full) .icon-cart 
 
   body.laav-global #header .header-bottom-wrapper, body.laav-global #header #navigation, body.laav-global #header .navigation-in { position: static; height: 52px; margin: 0; padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
   body.laav-global #header .header-bottom-wrapper { width: auto; max-width: none; }
+  /* šablona při přepočtu menu roztáhne .navigation-in na 9999em a položky skryje; menu šablony na přetok se nepoužívá */
+  body.laav-global #header #navigation .navigation-in { width: 100% !important; }
+  body.laav-global #header #navigation .navigation-in > ul > li.splitted { visibility: visible !important; }
+  body.laav-global #header .menu-helper { display: none !important; }
   body.laav-global #header .navigation-in > ul { display: flex; align-items: stretch; justify-content: center; gap: 4px; height: 52px; margin: 0; padding: 0; overflow: visible; }
   body.laav-global #header .navigation-in > ul > li { position: static; display: flex; flex: none; align-items: center; height: 52px; margin: 0; padding: 0; background: none; border: 0; }
   body.laav-global #header .navigation-in > ul > li::before, body.laav-global #header .navigation-in > ul > li::after { content: none; }
