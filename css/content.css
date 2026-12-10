@@ -1,0 +1,204 @@
+/* LAAV – Content Page Design System (obsahové stránky). Chování: js/content.js. Dokumentace: docs/content-pages.md
+   Rozsah: body.type-page kromě /kontakty/ a /o-nas/ (mají vlastní layout). Tokeny --kt-* jsou v css/main.css. */
+
+/* ========== 1. Base: tokeny, kostra, typografie ========== */
+:root {
+  --laav-measure: 760px;          /* šířka čteného textu */
+  --laav-toc-width: 232px;
+  --laav-section-gap: 56px;
+  --laav-gutter: 24px;
+  --laav-anchor-offset: 24px;     /* spolu s scroll-padding-top hlavičky */
+}
+
+/* kostra: bez produktového sidebaru (účtové menu zákazníka zůstává) */
+body.type-page:not(.in-kontakty, .in-o-nas):not(:has(aside.sidebar .client-center-box)) aside.sidebar { display: none !important; }
+body.type-page:not(.in-kontakty, .in-o-nas):not(:has(aside.sidebar .client-center-box)) main#content {
+  float: none; flex: 1 1 100%; box-sizing: border-box; width: 100% !important; max-width: 1248px !important;
+  min-height: 0 !important; margin: 0 auto !important; padding: 0 var(--laav-gutter) 80px !important; border: 0;
+}
+body.type-page:not(.in-kontakty, .in-o-nas):not(:has(aside.sidebar .client-center-box)) main#content > .content-inner { box-sizing: border-box; max-width: var(--laav-measure); margin: 0 auto; padding: 0; }
+body.type-page:not(.in-kontakty, .in-o-nas) main#content > .content-inner:has(> .laav-has-toc) { max-width: calc(var(--laav-measure) + var(--laav-toc-width) + 64px); }
+
+/* než skript obsah upraví, neukazujeme ho (bez poskakování); kdyby neběžel, po 2 s se zobrazí */
+body.type-page:not(.in-kontakty, .in-o-nas) .pageArticleDetail:not(.laav-ready) { opacity: 0; animation: laav-content-fallback 0s linear 2s forwards; }
+@keyframes laav-content-fallback { to { opacity: 1; } }
+
+/* H1 – i na stránkách bez článku (přihlášení, registrace, napište nám) */
+body.type-page:not(.in-kontakty, .in-o-nas) main#content :is(.content-inner > h1, .pageArticleDetail header h1) {
+  margin: 0; padding: 0; font-size: 44px; line-height: 1.15; letter-spacing: -.01em; text-align: left; text-wrap: balance; color: var(--kt-text);
+}
+body.type-page:not(.in-kontakty, .in-o-nas) main#content .content-inner > h1 { margin: 24px 0 28px; }
+
+body .laav-content-page { margin: 0; color: var(--kt-text); text-align: left; }
+body .laav-content-header { margin: 0 0 40px; padding: 24px 0 28px; text-align: left; border-bottom: 1px solid var(--kt-line); }
+body .laav-content-lead { margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: var(--kt-muted); text-wrap: pretty; }
+
+/* ========== 2. Próza: běžný obsah z editoru Shoptetu, bez vlastních tříd ========== */
+body .laav-prose { font-family: var(--font-main); font-size: 16px; line-height: 1.75; color: var(--kt-text); overflow-wrap: break-word; }
+body .laav-prose > :first-child { margin-top: 0; }
+body .laav-prose > :last-child { margin-bottom: 0; }
+body .laav-prose p { margin: 0 0 18px; font-size: 16px; line-height: 1.75; text-wrap: pretty; }
+body .laav-prose :is(h2, h3, h4, h5, h6) { padding: 0; text-align: left; text-transform: none; letter-spacing: 0; color: var(--kt-text); border: 0; text-wrap: balance; scroll-margin-top: var(--laav-anchor-offset); }
+body .laav-prose :is(h2, h3, h4, h5, h6)::before, body .laav-prose :is(h2, h3, h4, h5, h6)::after { content: none; }
+body .laav-prose :is(h2, h3, h4, h5, h6) b, body .laav-prose :is(h2, h3, h4, h5, h6) strong { font-weight: inherit; }
+body .laav-prose h2 { margin: var(--laav-section-gap) 0 18px; font-size: 28px; line-height: 1.25; }
+body .laav-prose h3 { margin: 36px 0 12px; font-size: 21px; line-height: 1.35; }
+body .laav-prose h4 { margin: 28px 0 10px; font-size: 18px; line-height: 1.4; }
+body .laav-prose :is(h5, h6) { margin: 24px 0 8px; font-size: 16px; line-height: 1.5; }
+body .laav-prose h6 { color: var(--kt-muted); }
+body .laav-prose p.laav-subtitle { margin: 0 0 24px; font-size: 20px; line-height: 1.45; text-align: left; }
+body .laav-prose :is(b, strong) { font-weight: 600; }
+
+body .laav-prose :is(ul, ol) { margin: 0 0 20px; padding: 0 0 0 22px; }
+body .laav-prose ul { list-style: disc; }
+body .laav-prose ol { list-style: decimal; }
+body .laav-prose li { margin: 0 0 8px; padding: 0 0 0 4px; font-size: 16px; line-height: 1.7; background: none; }
+body .laav-prose ul > li::before, body .laav-prose ol > li::before { content: none; }
+body .laav-prose li::marker { color: var(--kt-gold-text); }
+body .laav-prose li > p { margin: 0 0 6px; }
+body .laav-prose li > :is(ul, ol) { margin: 8px 0 0; }
+
+/* odkazy: kontrast ≥ 4,5 : 1 a vždy podtržené */
+body .laav-prose a:not([class*="laav-"]) { color: var(--kt-gold-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+body .laav-prose a:not([class*="laav-"]):hover { color: var(--kt-text); }
+body .laav-content-page a:focus-visible, body .laav-content-page button:focus-visible, body .laav-content-page summary:focus-visible, body .laav-content-page [tabindex="0"]:focus-visible { outline: 2px solid var(--kt-gold-text); outline-offset: 3px; }
+/* odkaz na dokument uprostřed věty: ať je jasné, že jde o soubor */
+body .laav-prose a:not(.laav-download):is([href$=".pdf" i])::after { content: ' (PDF)'; font-size: .85em; }
+body .laav-prose a:not(.laav-download):is([href$=".docx" i], [href$=".doc" i])::after { content: ' (DOCX)'; font-size: .85em; }
+
+body .laav-prose blockquote { margin: 28px 0; padding: 4px 0 4px 24px; font-size: 18px; line-height: 1.65; color: var(--kt-text); border: 0; border-left: 2px solid var(--kt-gold); }
+body .laav-prose hr { margin: 40px 0; border: 0; border-top: 1px solid var(--kt-line); }
+body .laav-prose :is(img, video) { max-width: 100%; height: auto !important; }
+body .laav-prose iframe { max-width: 100%; }
+
+/* ========== 3. Komponenty ========== */
+/* sekce */
+body .laav-content-section { margin: var(--laav-section-gap) 0 0; padding: var(--laav-section-gap) 0 0; border-top: 1px solid var(--kt-line); scroll-margin-top: var(--laav-anchor-offset); }
+body .laav-content-section:focus { outline: none; }
+body .laav-content-section > h2:first-child { margin-top: 0; }
+
+/* tabulky */
+body .laav-table { margin: 0 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+body .laav-prose .laav-table table { width: 100% !important; min-width: 480px; height: auto !important; margin: 0; border-collapse: collapse; border: 0; font-size: 15px; line-height: 1.55; }
+body .laav-prose .laav-table :is(th, td) { padding: 12px 14px; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--kt-line); background: none; }
+body .laav-prose .laav-table th { font-weight: 600; background: var(--kt-bg); }
+body .laav-prose .laav-table :is(th, td) p { margin: 0; font-size: inherit; }
+
+/* upozornění */
+body .laav-notice { margin: 24px 0; padding: 18px 22px; background: var(--kt-bg); border-left: 2px solid var(--kt-gold); }
+body .laav-notice > :last-child { margin-bottom: 0; }
+
+/* rozbalovací obsah / FAQ – nativní <details> */
+body details.laav-accordion { margin: 0; border-top: 1px solid var(--kt-line); }
+body details.laav-accordion:last-of-type { border-bottom: 1px solid var(--kt-line); }
+body details.laav-accordion > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0; font-size: 17px; line-height: 1.4; list-style: none; cursor: pointer; }
+body details.laav-accordion > summary::-webkit-details-marker { display: none; }
+body details.laav-accordion > summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 300; color: var(--kt-gold-text); }
+body details.laav-accordion[open] > summary::after { content: '−'; }
+body details.laav-accordion > :not(summary):last-child { margin-bottom: 20px; }
+
+/* ikony komponent */
+body .laav-ci { display: inline-flex; flex: none; width: 22px; height: 22px; pointer-events: none; }
+body .laav-ci svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* rychlá navigace */
+body .laav-quick-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+body .laav-quick-nav a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; min-height: 84px; box-sizing: border-box; padding: 18px 20px; color: var(--kt-text); text-decoration: none; background: var(--kt-bg); border: 1px solid var(--kt-line); transition: border-color .2s ease; }
+body .laav-quick-nav a:hover { color: var(--kt-text); text-decoration: none; border-color: var(--kt-text); }
+body .laav-quick-nav strong { display: block; font-size: 17px; font-weight: 500; line-height: 1.35; }
+body .laav-quick-nav small { display: block; font-size: 14px; line-height: 1.45; color: var(--kt-muted); }
+body .laav-quick-nav .laav-ci--arrow { width: 18px; height: 18px; color: var(--kt-gold-text); transition: transform .2s ease; }
+body .laav-quick-nav a:hover .laav-ci--arrow { transform: translateY(3px); }
+
+/* procesní kroky: <ol class="laav-steps"> */
+body .laav-prose ol.laav-steps { margin: 20px 0 28px; padding: 0; list-style: none; counter-reset: laav-step; }
+body .laav-prose ol.laav-steps > li { position: relative; min-height: 32px; margin: 0; padding: 4px 0 20px 52px; counter-increment: laav-step; }
+body .laav-prose ol.laav-steps > li::before { content: counter(laav-step); position: absolute; top: 0; left: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 34px; height: 34px; font-size: 14px; font-weight: 500; color: var(--kt-text); border: 1px solid var(--kt-gold); }
+body .laav-prose ol.laav-steps > li:not(:last-child)::after { content: ''; position: absolute; top: 38px; bottom: 4px; left: 17px; width: 1px; background: var(--kt-line); }
+body .laav-prose ol.laav-steps > li:last-child { padding-bottom: 0; }
+body .laav-prose ol.laav-steps > li > p { margin: 0; }
+body .laav-prose a.laav-link-strong { font-weight: 600; color: var(--kt-text); text-decoration: underline; text-decoration-color: var(--kt-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+body .laav-prose a.laav-link-strong:hover { color: var(--kt-gold-text); }
+
+/* dokumenty ke stažení */
+body .laav-downloads { display: grid; gap: 10px; margin: 0 0 24px; }
+body .laav-content-page a.laav-download { display: flex; align-items: center; gap: 16px; box-sizing: border-box; min-height: 68px; padding: 14px 18px; color: var(--kt-text); text-decoration: none; background: #fff; border: 1px solid var(--kt-border); transition: border-color .2s ease, background-color .2s ease; }
+body .laav-content-page a.laav-download:hover { color: var(--kt-text); text-decoration: none; border-color: var(--kt-text); }
+body .laav-content-page a.laav-download:active { background: var(--kt-bg); }
+body .laav-download__text { flex: 1 1 auto; min-width: 0; }
+body .laav-download__name { display: block; font-size: 16px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+body .laav-download__meta { display: block; font-size: 13px; line-height: 1.5; color: var(--kt-muted); }
+body .laav-download__action { display: inline-flex; flex: none; align-items: center; gap: 8px; font-size: 14px; color: var(--kt-gold-text); }
+
+/* tlačítko z odkazu (nastavení cookies, CTA v textu) */
+body .laav-prose a.laav-button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin: 6px 0; font-weight: 500; color: #fff; text-decoration: none; background: var(--kt-text); border: 1px solid var(--kt-text); }
+body .laav-prose a.laav-button:hover { color: var(--kt-text); background: transparent; }
+
+/* adresa */
+body .laav-address { margin: var(--laav-section-gap) 0 0; padding: 28px; background: var(--kt-bg); scroll-margin-top: var(--laav-anchor-offset); }
+body .laav-address h2 { margin: 0 0 8px; font-size: 21px; }
+body .laav-address p { margin: 0 0 16px; }
+body .laav-address address { margin: 0 0 20px; font-style: normal; font-size: 17px; line-height: 1.7; }
+body .laav-address address span { display: block; }
+body .laav-address button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; font-family: var(--font-main); font-size: 14px; color: var(--kt-text); background: #fff; border: 1px solid var(--kt-border); cursor: pointer; }
+body .laav-address button:hover { border-color: var(--kt-text); }
+body .laav-address button .laav-ci { width: 18px; height: 18px; }
+body .laav-address__status { display: inline-block; margin-left: 12px; font-size: 14px; color: var(--kt-ok); }
+
+/* zákaznická péče */
+body .laav-support { margin: var(--laav-section-gap) 0 0; padding: 40px 0 0; border-top: 1px solid var(--kt-line); }
+body .laav-support h2 { margin: 0 0 8px; font-size: 24px; }
+body .laav-support p { margin: 0 0 12px; color: var(--kt-muted); }
+body .laav-support ul.laav-support__list { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0; padding: 0; list-style: none; }
+body .laav-prose .laav-support__list li { margin: 0; padding: 0; }
+body .laav-content-page .laav-support__list a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--kt-text); text-decoration: underline; text-decoration-color: var(--kt-gold); text-underline-offset: 4px; overflow-wrap: anywhere; }
+body .laav-content-page .laav-support__list a:hover { color: var(--kt-gold-text); }
+body .laav-support__list .laav-ci { width: 19px; height: 19px; color: var(--kt-gold-text); }
+
+/* obsah dlouhého dokumentu */
+body .laav-toc { margin: 0 0 32px; font-size: 14.5px; line-height: 1.45; }
+body .laav-toc details { border-top: 1px solid var(--kt-line); border-bottom: 1px solid var(--kt-line); }
+body .laav-toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 500; list-style: none; cursor: pointer; }
+body .laav-toc summary::-webkit-details-marker { display: none; }
+body .laav-toc summary::after { content: '+'; font-size: 20px; font-weight: 300; }
+body .laav-toc details[open] summary::after { content: '−'; }
+body .laav-toc ul { margin: 0; padding: 0 0 12px; list-style: none; }
+body .laav-toc li { margin: 0; padding: 0; background: none; }
+body .laav-toc li::before { content: none; }
+body .laav-content-page .laav-toc a { display: flex; align-items: center; min-height: 40px; padding: 4px 0; color: var(--kt-muted); text-decoration: none; }
+body .laav-content-page .laav-toc a:hover { color: var(--kt-text); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 1100px) {
+  body .laav-content-page.laav-has-toc { display: grid; grid-template-columns: var(--laav-toc-width) minmax(0, var(--laav-measure)); grid-template-rows: auto 1fr; column-gap: 64px; }
+  body .laav-has-toc > .laav-content-header { grid-column: 2; grid-row: 1; }
+  body .laav-has-toc > .laav-prose { grid-column: 2; grid-row: 2; min-width: 0; }
+  body .laav-has-toc > .laav-toc { grid-column: 1; grid-row: 2; align-self: start; position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; margin: 0; }
+  body .laav-toc details { border: 0; }
+  body .laav-toc summary { min-height: 32px; cursor: default; pointer-events: none; }
+  body .laav-toc summary::after { content: none !important; }
+}
+
+/* ========== 4. Responzivita a pohyb ========== */
+@media (max-width: 767px) {
+  :root { --laav-section-gap: 40px; --laav-gutter: 20px; }
+  body.type-page:not(.in-kontakty, .in-o-nas) main#content { padding-bottom: 56px !important; }
+  body.type-page:not(.in-kontakty, .in-o-nas) main#content :is(.content-inner > h1, .pageArticleDetail header h1) { font-size: 30px; }
+  body .laav-content-header { margin-bottom: 28px; padding: 12px 0 22px; }
+  body .laav-content-lead { font-size: 16px; }
+  body .laav-prose h2 { font-size: 23px; }
+  body .laav-prose h3 { font-size: 19px; }
+  body .laav-quick-nav { grid-template-columns: 1fr; gap: 10px; }
+  body .laav-address { padding: 22px 20px; }
+  body .laav-support ul.laav-support__list { flex-direction: column; }
+}
+@media (max-width: 479px) {
+  body .laav-content-page a.laav-download { gap: 12px; padding: 14px; }
+  body .laav-download__action span:not(.laav-ci) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body .laav-address__status { display: block; margin: 8px 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.laav-content-page) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .laav-content-page * { transition: none !important; }
+}
