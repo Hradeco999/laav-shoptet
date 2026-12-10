@@ -4,7 +4,7 @@
 /* ---------- hlavička ---------- */
 body.laav-checkout #header,
 body.laav-checkout #navigation { display: none !important; }
-body.laav-checkout { padding-top: 0 !important; }
+body.laav-checkout, body.laav-checkout .overall-wrapper { padding-top: 0 !important; }
 
 .lc-ico { display: inline-flex; width: 20px; height: 20px; flex: 0 0 auto; }
 .lc-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -191,7 +191,7 @@ body.ordering-process ol.cart-header li.step > :is(a, strong)::before { border-r
 .lc-ms .lc-ico { border-radius: 50% !important; }
 body.in-kosik .cart-table .quantity { position: relative; padding: 0; }
 body.in-kosik .cart-table .quantity > span { position: absolute; }
-body.in-kosik .cart-table .remove-item::before { font-size: 14px; }
+body.in-kosik .cart-table .remove-item::before { transform: scale(.7); }
 body.in-kosik .sidebar-in-cart > .cart-content { width: 100%; margin: 0; padding: 0; background: none; border: 0; }
 body.in-kosik #continue-order-button { padding: 0 12px; font-size: 14px; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; }
 @media (min-width: 992px) and (max-width: 1199.98px) {
