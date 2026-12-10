@@ -17,19 +17,26 @@ body.laav-global .navigation-buttons .laav-head-btn[data-target="navigation"]::a
 body.laav-global .navigation-buttons .laav-head-btn > i[class*="icon-"] { display: none; }
 body.laav-global .navigation-buttons .laav-head-label { font-size: 14px; }
 body.laav-global .site-name img { width: auto; max-width: none; }
+body.laav-global .navigation-buttons [data-target="cart"]:not(.full) .icon-cart { display: none; }
 
 /* ---------- Desktop ---------- */
 @media (min-width: 992px) {
   body.laav-global #header { position: sticky; z-index: 100; top: -72px; padding: 0; }
   body.laav-global #header .header-top { height: 72px; padding: 0; background: #fff; border: 0; }
-  body.laav-global #header .header-top-wrapper { position: relative; display: flex; align-items: center; justify-content: center; height: 72px; }
-  body.laav-global .site-name { flex: none; margin: 0; padding: 0; text-align: center; }
+  /* šablona dává do řádku clearfix a prázdné bloky, které by rozhodily centrování loga */
+  body.laav-global #header .header-top-wrapper { position: relative; display: flex; align-items: center; box-sizing: border-box; width: 100%; max-width: 1248px; height: 72px; margin: 0 auto; padding: 0 24px; }
+  body.laav-global #header .header-top-wrapper::before, body.laav-global #header .header-top-wrapper::after, body.laav-global #header .navigation-tools, body.laav-global #header .navigationActions { display: none !important; }
+  body.laav-global #header .user-action { flex: 0 0 0; width: 0; margin: 0; padding: 0; }
+  body.laav-global #header .site-name { position: absolute !important; top: 0; bottom: 0; left: 50% !important; display: flex !important; align-items: center; float: none; width: auto !important; margin: 0 !important; padding: 0; transform: translateX(-50%); }
   body.laav-global .site-name a { display: block; padding: 0; }
   body.laav-global .site-name img { height: 44px; max-height: 44px; }
-  body.laav-global .navigation-buttons { position: absolute; top: 0; right: 15px; bottom: 0; left: 15px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: auto; height: auto; margin: 0; pointer-events: none; transition: transform .2s ease; }
+  body.laav-global #header .navigation-buttons { position: absolute !important; top: 0 !important; right: 13px !important; bottom: 0 !important; left: 24px !important; display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: calc(100% - 37px) !important; max-width: none !important; height: auto !important; margin: 0; pointer-events: none; transition: transform .2s ease; }
   body.laav-global .navigation-buttons > * { position: relative; pointer-events: auto; }
-  body.laav-global .navigation-buttons [data-target="search"] { margin-right: auto; margin-left: -11px; padding: 0 11px; }
+  body.laav-global #header .navigation-buttons > .laav-head-btn { width: 44px !important; }
+  body.laav-global #header .navigation-buttons > .laav-head-btn[data-target="search"] { width: auto !important; margin-right: auto !important; margin-left: -11px; padding: 0 11px; }
   body.laav-global .navigation-buttons [data-target="navigation"] { display: none; }
+  body.laav-global #header .popup-widget { top: 125px !important; }
+  body.laav-global:is(.search-window-visible, .cart-window-visible, .login-window-visible) #header { z-index: 1100; }
   body.laav-global.laav-stuck #header .header-top { position: relative; z-index: 3; background: none; }
   body.laav-global.laav-stuck .navigation-buttons { transform: translateY(62px); }
   body.laav-global.laav-stuck .laav-head-label, body.laav-global.laav-stuck .site-name { visibility: hidden; }
@@ -81,6 +88,7 @@ body.laav-global .site-name img { width: auto; max-width: none; }
   body.laav-global .navigation-buttons { gap: 0; }
   body.laav-global .navigation-buttons .laav-head-btn { width: 48px; min-width: 48px; height: 48px; }
   body.laav-global .navigation-buttons .laav-head-label { display: none; }
+  body.laav-global #header .navigation-buttons .laav-head-btn[data-target="login"] { display: none !important; }
   body.laav-global .laav-nav-toggle, body.laav-global .laav-mega { display: none; }
 }
 
@@ -119,7 +127,7 @@ body .laav-social .laav-ico { width: 20px; height: 20px; }
 body.laav-global #header ~ * .popup-widget, body.laav-global .popup-widget { font-family: var(--font-main); border: 1px solid var(--kt-line); box-shadow: none; }
 body.laav-global .popup-widget :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"]) { box-sizing: border-box; height: 48px; font-family: var(--font-main); font-size: 16px; border: 1px solid var(--kt-border); box-shadow: none; }
 body.laav-global .popup-widget input:focus { border-color: var(--kt-text); outline: none; }
-body.laav-global .popup-widget :is(.btn-primary, .btn-conversion, button[type="submit"]) { font-family: var(--font-main); font-weight: 500; letter-spacing: .04em; color: #fff !important; background: var(--kt-text) !important; border-color: var(--kt-text) !important; }
+body.laav-global .popup-widget :is(.btn-primary, .btn-conversion, .btn[type="submit"]) { font-family: var(--font-main); font-weight: 500; letter-spacing: .04em; color: #fff !important; background: var(--kt-text) !important; border-color: var(--kt-text) !important; }
 
 /* ---------- Patička ---------- */
 body.laav-global footer#footer { padding: 0; font-family: var(--font-main); color: var(--kt-text); background: var(--kt-bg) !important; border-top: 1px solid var(--kt-line); }
@@ -152,19 +160,20 @@ body .laav-foot__pay p { margin: 0; font-size: 13px; color: var(--kt-muted); }
 body .laav-foot__pay .laav-pay { justify-content: flex-end; gap: 10px; }
 body .laav-foot__pay .laav-pay__item { width: 52px; box-shadow: 0 0 0 1px var(--kt-line); }
 
-body.laav-foot-ready #footer .footer-bottom-full-width { margin: 0; padding: 0; background: none !important; border: 0; }
-body.laav-foot-ready #footer .footer-bottom { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; max-width: 1248px; margin: 0 auto; padding: 18px 24px calc(18px + env(safe-area-inset-bottom)); font-size: 12.5px; line-height: 1.5; text-align: left; color: var(--kt-muted); background: none; border-top: 1px solid var(--kt-line); }
+body.laav-foot-ready #footer .footer-bottom-full-width { position: static; left: auto; right: auto; width: auto; margin: 0; padding: 0; background: none !important; border: 0; }
+body.laav-foot-ready #footer .footer-bottom { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; max-width: 1248px; margin: 0 auto; padding: 18px 24px calc(18px + env(safe-area-inset-bottom)); justify-content: flex-start; column-gap: 24px; font-size: 12.5px; font-weight: 400; line-height: 1.5; text-align: left; color: var(--kt-muted); background: none; border-top: 1px solid var(--kt-line); }
 body.laav-foot-ready #footer .footer-bottom::before, body.laav-foot-ready #footer .footer-bottom::after { content: none; }
+body.laav-foot-ready #footer .footer-bottom :is(.copyright, a, span) { font-weight: 400; }
 body.laav-foot-ready #footer .footer-bottom .copyright { color: var(--kt-muted); }
 body.laav-foot-ready #footer .footer-bottom .copyright strong { font-weight: 500; }
 body.laav-foot-ready #footer .footer-bottom a { color: var(--kt-muted); text-decoration: none; }
 body.laav-foot-ready #footer .footer-bottom a:hover { color: var(--kt-text); }
 body .laav-foot__legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 body .laav-foot__legal a { display: inline-flex; align-items: center; min-height: 28px; }
-body #footer .footer-bottom a.laav-credit { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin-left: auto; white-space: nowrap; }
+body #footer .footer-bottom a.laav-credit { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin-left: auto; white-space: nowrap; order: 4; }
 body .laav-credit img { display: block; width: auto; height: 16px; filter: grayscale(1); opacity: .65; transition: filter .2s ease, opacity .2s ease; }
 body .laav-credit:is(:hover, :focus-visible) img { filter: none; opacity: 1; }
-body.laav-foot-ready #footer #signature { float: none; margin: 0; padding: 0; }
+body.laav-foot-ready #footer #signature { float: none; order: 3; margin: 0; padding: 0; }
 
 @media (max-width: 991px) {
   body .laav-foot__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
