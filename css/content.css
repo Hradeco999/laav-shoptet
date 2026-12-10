@@ -203,3 +203,34 @@ body .laav-content-page .laav-toc a:hover { color: var(--kt-text); text-decorati
 @media (prefers-reduced-motion: reduce) {
   body .laav-content-page * { transition: none !important; }
 }
+
+/* ========== 5. Registrace a zapomenuté heslo: jeden úzký sloupec, pole a tlačítko jako ve zbytku webu ========== */
+/* #content-wrapper v selektorech přebíjí obecnou kostru obsahových stránek z oddílu 1 */
+body:is(.in-registrace, .in-zapomenute-heslo) .overall-wrapper { background: #fff; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper aside.sidebar { display: none !important; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content { float: none; width: 100% !important; max-width: 1248px !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 20px 80px !important; background: #fff; border: 0; box-shadow: none; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content > .content-inner { box-sizing: border-box; max-width: 440px; margin: 0 auto; padding: 0; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content .content-inner > h1 { margin: 40px 0 32px; padding: 0; font-size: 36px; line-height: 1.2; letter-spacing: -.01em; text-align: center; text-transform: none; color: var(--kt-text); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content .content-inner > p { margin: -16px 0 28px; font-size: 15px; line-height: 1.7; text-align: center; color: var(--kt-muted); text-wrap: balance; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form { width: auto; max-width: none; margin: 0; font-family: var(--font-main); color: var(--kt-text); text-align: left; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form :is(fieldset, .co-box, .box) { width: auto; max-width: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form h2 { margin: 0 0 8px; padding: 0; font-size: 20px; font-weight: 400; line-height: 1.3; letter-spacing: 0; text-transform: none; border: 0; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form h2 i { display: none; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .co-registration + fieldset { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--kt-line); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .form-legend { margin: 0 0 16px; font-size: 13px; text-align: left; color: var(--kt-muted); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .form-group { width: auto; max-width: none; margin: 0 0 16px; padding: 0; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .smart-label-wrapper label { margin: 0 0 6px; font-size: 13px; font-weight: 400; color: var(--kt-muted); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .form-control-wrapper { width: 100%; max-width: none; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form input:is([type="email"], [type="password"]) { box-sizing: border-box; width: 100%; max-width: none; height: 48px; padding: 0 14px; font-family: var(--font-main); font-size: 16px; color: var(--kt-text); border: 1px solid var(--kt-border); border-radius: 0; box-shadow: none; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form input:is([type="email"], [type="password"]):focus { border-color: var(--kt-text); outline: none; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form input.error-field { border-color: var(--kt-error); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .consents label { font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--kt-muted); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .consents a { color: var(--kt-text); text-decoration: underline; text-underline-offset: 3px; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .consents a:hover { color: var(--kt-gold-text); }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .submit-wrapper { margin: 24px 0 0; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .submit-wrapper .btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin: 0; padding: 0 20px; font-family: var(--font-main); font-size: 13px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--kt-text); border: 1px solid var(--kt-text); border-radius: 0; box-shadow: none; transition: background-color .2s ease, border-color .2s ease; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form .submit-wrapper .btn:hover { color: #fff; background: #34312D; border-color: #34312D; }
+body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content form :is(a, .btn, input[type="checkbox"]):focus-visible { outline: 2px solid var(--kt-gold); outline-offset: 3px; }
+@media (max-width: 767px) {
+  body:is(.in-registrace, .in-zapomenute-heslo) #content-wrapper main#content .content-inner > h1 { margin: 24px 0 28px; font-size: 30px; }
+}
