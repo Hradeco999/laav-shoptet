@@ -9,8 +9,8 @@
   var LAAV_GLOBAL = {
     // klíč = poslední část adresy kategorie; kategorie bez záznamu dostane obecné texty
     mega: {
-      'vonne-svicky': { eyebrow: 'Objevte naše vůně', cta: 'Zobrazit všechny svíčky', claim: 'Atmosféra, kterou si zamilujete.' },
-      'difuzery-do-auta': { eyebrow: 'Objevte naše vůně', cta: 'Zobrazit všechny difuzéry', claim: 'Vůně, která vás doprovází.' },
+      'vonne-svicky': { eyebrow: 'Objevte naše vůně', cta: 'Zobrazit všechny svíčky', claim: 'Atmosféra, kterou si zamilujete.', photo: 'img/mobile_menu1.webp' },
+      'difuzery-do-auta': { eyebrow: 'Objevte naše vůně', cta: 'Zobrazit všechny difuzéry', claim: 'Vůně, která vás doprovází.', photo: 'img/mobile_menu2.webp' },
       'vanocni-darky': { eyebrow: 'Vyberte dárek', cta: 'Zobrazit všechny dárky' }
     },
     // stránky, které patří do skupiny „Poznejte LAAV“ (vše ostatní z menu jsou kolekce)
@@ -106,7 +106,7 @@
     });
   }
 
-  /* ---------- Fotky mega menu = bannery rozcestníku na úvodní stránce (Administrace → Bannery) ---------- */
+  /* ---------- Fotky mega menu: vlastní soubor v LAAV_GLOBAL.mega (photo), jinak banner rozcestníku na úvodní stránce ---------- */
   var photos = null;
   function loadPhotos() {
     if (photos) return photos;
@@ -163,8 +163,8 @@
     function addPhoto(m) {
       if (m.photoDone) return;
       m.photoDone = true;
-      loadPhotos().then(function (map) {
-        var src = map[slug(m.path)];
+      var source = m.photo ? Promise.resolve(ROOT + m.photo) : loadPhotos().then(function (map) { return map[slug(m.path)]; });
+      source.then(function (src) {
         if (!src) return;
         var fig = el('figure', 'laav-mega__media');
         var img = el('img');
@@ -216,7 +216,7 @@
       item.link.insertAdjacentElement('afterend', toggle);
       toggle.insertAdjacentElement('afterend', panel);
 
-      var m = { li: item.li, path: item.path, toggle: toggle, panel: panel, inner: inner, claim: cfg.claim };
+      var m = { li: item.li, path: item.path, toggle: toggle, panel: panel, inner: inner, claim: cfg.claim, photo: cfg.photo };
       var pointer = '';
 
       item.li.addEventListener('pointerenter', function (e) {
