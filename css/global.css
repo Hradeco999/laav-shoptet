@@ -175,6 +175,7 @@ body.laav-foot-ready #footer .footer-bottom { box-sizing: border-box; display: f
 body.laav-foot-ready #footer .footer-bottom::before, body.laav-foot-ready #footer .footer-bottom::after { content: none; }
 body.laav-foot-ready #footer .footer-bottom :is(.copyright, a, span) { font-weight: 400; }
 body.laav-foot-ready #footer .footer-bottom .copyright { color: var(--kt-muted); }
+body.laav-foot-ready #footer .footer-bottom > span { width: auto !important; }
 body.laav-foot-ready #footer .footer-bottom .copyright strong { font-weight: 500; }
 body.laav-foot-ready #footer .footer-bottom a { color: var(--kt-muted); text-decoration: none; }
 body.laav-foot-ready #footer .footer-bottom a:hover { color: var(--kt-text); }
