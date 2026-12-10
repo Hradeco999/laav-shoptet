@@ -7,6 +7,9 @@ body .laav-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor
 body .laav-eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--kt-gold-text); }
 
 /* ---------- Hlavička: společné ---------- */
+/* Dekorativní ikony nesmí být cílem kliknutí. Shoptet otevírá okna (přihlášení, košík, hledání) delegovaným
+   posluchačem, který přijme jen HTMLElement – kliknutí na <svg> uvnitř tlačítka (SVGElement) proto ignoruje. */
+body .laav-ico, body :is(a, button) svg[aria-hidden="true"], body :is(a, button) [aria-hidden="true"] > svg { pointer-events: none; }
 body.laav-global #header { background: #fff; border-bottom: 1px solid var(--kt-line); box-shadow: none; }
 body.laav-global .navigation-buttons .laav-head-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 0; min-width: 44px; height: 44px; font-family: var(--font-main); background: none !important; border: 0; box-shadow: none; color: var(--kt-text) !important; transition: color .2s ease; }
 body.laav-global .navigation-buttons .laav-head-btn:hover { color: var(--kt-gold-text) !important; }
@@ -57,7 +60,7 @@ body.laav-global .navigation-buttons [data-target="cart"]:not(.full) .icon-cart 
   body.laav-global #header .navigation-in > ul > li > a:hover::after, body.laav-global #header .navigation-in > ul > li > a:focus-visible::after, body.laav-global #header .navigation-in > ul > li.laav-open > a::after { transform: scaleX(1); }
   body.laav-global #header .navigation-in > ul > li.laav-current > a::after { background: var(--kt-gold); transform: scaleX(1); }
   body.laav-global #header .navigation-in > ul > li > a:focus-visible, body.laav-global .laav-nav-toggle:focus-visible { outline: 2px solid var(--kt-gold); outline-offset: -4px; }
-  body.laav-global .laav-nav-toggle { flex: none; width: 24px; height: 44px; margin: 0 0 0 -10px; padding: 0; background: none; border: 0; cursor: pointer; }
+  body.laav-global .laav-nav-toggle { position: relative; flex: none; width: 24px; height: 44px; margin: 0 0 0 -10px; padding: 0; background: none; border: 0; cursor: pointer; }
   body.laav-global .laav-nav-toggle::before { content: ''; display: block; width: 6px; height: 6px; margin: -3px auto 0; border-right: 1px solid var(--kt-muted); border-bottom: 1px solid var(--kt-muted); transform: rotate(45deg); transition: transform .2s ease; }
   body.laav-global .laav-nav-toggle[aria-expanded="true"]::before { margin-top: 3px; transform: rotate(225deg); }
 
