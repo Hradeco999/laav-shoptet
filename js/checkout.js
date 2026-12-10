@@ -275,6 +275,7 @@
     var gift = q('#cart-wrapper .free-gift');
     if (!gift) return;
     var choose = !!q('[data-testid="formSelectGift"]', gift);
+    document.body.classList.toggle('lc-gift-inline', !!nativeSubmit());
     var has = choose || !!q('[data-testid="wrapperOrderGift"]', gift);
     var head = gift.previousElementSibling;
     if (head && !head.classList.contains('lc-gift-head')) head = null;
@@ -284,6 +285,14 @@
       gift.parentNode.insertBefore(head, gift);
     }
     setText(head, choose ? 'Vyberte si dárek zdarma' : 'Váš dárek zdarma');
+  }
+
+  // Shoptet ukládá volbu dárku jen z vyskakovacího okna; ve stránce voláme stejnou nativní funkci
+  function nativeSubmit() { return window.shoptet && window.shoptet.cart && window.shoptet.cart.ajaxSubmitForm; }
+  function pickGift(e) {
+    var input = e.target;
+    if (!input.matches || !input.matches('#cart-wrapper .free-gifts input[type="radio"]') || !nativeSubmit()) return;
+    window.shoptet.cart.ajaxSubmitForm(input.form.getAttribute('action'), input.form, 'functionsForCart', 'cart', true);
   }
 
   function coupon() {
@@ -431,6 +440,7 @@
     });
     var host = q('#content-wrapper');
     if (host && 'MutationObserver' in window) new MutationObserver(schedule).observe(host, { childList: true, subtree: true });
+    document.addEventListener('change', pickGift);
     document.addEventListener('focusin', stickyVisibility);
     document.addEventListener('focusout', function () { setTimeout(stickyVisibility, 100); });
     document.addEventListener('click', function () { setTimeout(stickyVisibility, 300); });
