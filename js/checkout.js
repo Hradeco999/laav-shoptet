@@ -44,7 +44,8 @@
 
     var stale = cfg.gifts.some(function (g) { return (ids.indexOf(g.id) !== -1) !== (basis >= g.from - 0.005); }) ||
       ids.some(function (id) { return !cfg.gifts.some(function (g) { return g.id === id; }); }) ||
-      (upcoming ? Math.abs(basis + giftLeft - upcoming.from) > 0.5 : giftLeft > 0);
+      // zbývající částku k dárku Shoptet hlásí jen do prvního dárku, potom vrací 0
+      (giftLeft > 0 ? !upcoming || Math.abs(basis + giftLeft - upcoming.from) > 0.5 : !!upcoming && !ids.length);
 
     var mode = 'full';
     if (stale) {
