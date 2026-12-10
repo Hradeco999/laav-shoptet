@@ -1016,7 +1016,7 @@ body.type-category :is(.laav-filter-btn, .laav-sort select):hover { border-color
 body.type-category :is(.laav-filter-btn, .laav-sort select):focus-visible { outline: 2px solid var(--kt-gold); outline-offset: 2px; }
 body.type-category .laav-filter-btn { display: inline-flex; align-items: center; gap: 10px; padding: 0 16px; }
 body.type-category .laav-sort { position: relative; margin: 0; }
-body.type-category .laav-sort select { -webkit-appearance: none; appearance: none; width: auto; padding: 0 40px 0 16px; }
+body.type-category .laav-sort select { -webkit-appearance: none; appearance: none; width: auto; padding: 0 40px 0 16px; background-image: none !important; }
 body.type-category .laav-sort svg { position: absolute; top: 50%; right: 14px; margin-top: -6px; pointer-events: none; }
 .laav-icon { width: 18px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 .laav-sort .laav-icon { width: 12px; }
@@ -1452,6 +1452,14 @@ body.type-product main#content :is(.products-related-header, .products-alternati
 body.type-product .p-detail-inner-header h1, body.type-product .p-detail-inner-header-mobile .h1 { font-family: var(--font-main) !important; font-weight: 400 !important; }
 body.type-product .p-image .flags .flag:not(.flag-discount) { width: max-content !important; min-width: 0; }
 body.type-product .p-thumbnail img { width: 100% !important; height: 100% !important; max-width: none !important; margin: 0; padding: 0; }
+/* miniatury: šablona drží rámeček 48 / 100 px, výška musí odpovídat miniatuře */
+body.type-product :is(.p-thumbnails-wrapper, .p-thumbnails, .p-thumbnails > div, .p-thumbnails-inner) { height: 100px !important; max-height: none !important; }
+body.type-product .p-image-wrapper > .row { height: auto !important; }
+body.type-product a.p-thumbnail { box-sizing: border-box; width: 100px !important; height: 100px !important; }
+@media (max-width: 767px) {
+  body.type-product :is(.p-thumbnails-wrapper, .p-thumbnails, .p-thumbnails > div, .p-thumbnails-inner) { height: 80px !important; }
+  body.type-product a.p-thumbnail { width: 80px !important; height: 80px !important; }
+}
 body.type-product #product-detail-form .p-variants-block, body.type-product #product-detail-form .p-price-wrapper { margin: 0 !important; }
 body.type-product #product-detail-form .p-variants-block:not(:has(select, input, .variant-list)) { display: none; }
 body.type-product .p-to-cart-block .quantity > [class*="-tooltip"] { position: absolute; width: 0; height: 0; }
