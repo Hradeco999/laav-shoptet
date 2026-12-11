@@ -335,8 +335,8 @@ a.laav-christmas-bar .laav-more { text-decoration: underline; text-underline-off
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, 400px, 0); }
 }
-/* respektuje nastavení „omezit pohyb“ v systému */
-@media (prefers-reduced-motion: reduce) {
+/* na mobilu (výkon) a při nastavení „omezit pohyb“ se nesněží */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .next-to-carousel-banners .banner-wrapper::before,
   .next-to-carousel-banners .banner-wrapper::after { display: none; }
 }
@@ -1090,6 +1090,7 @@ body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banne
 body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__content { padding: 0; text-align: center; }
 body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__title { display: block; font-size: 17px; font-weight: 400; line-height: 1.35; color: var(--kt-text); }
 body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__data { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--kt-muted); }
+body .benefitBanner__data .laav-short { display: none; }
 
 /* 22.8 Responzivita (stejné breakpointy jako zbytek webu) */
 @media (max-width: 1199px) {
@@ -1103,6 +1104,14 @@ body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banne
 }
 @media (max-width: 767px) {
   body:is(.type-category, .type-search) main#content { padding: 0 16px !important; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner { gap: 18px 12px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__item { padding: 0; border-left: 0; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture { margin-bottom: 8px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture :is(img, svg) { width: 24px; height: 24px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__title { font-size: 14px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__data { margin-top: 2px; font-size: 13px; line-height: 1.45; }
+  body .benefitBanner__data .laav-long { display: none; }
+  body .benefitBanner__data .laav-short { display: inline; }
   body .products.products-block:not(.product-slider) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
   body.type-category .category-top { padding: 12px 0 24px; }
   body.type-category .category-top .laav-eyebrow-line { margin-bottom: 8px; font-size: 11px; }
@@ -1160,6 +1169,9 @@ body .laav-wrap { box-sizing: border-box; width: 100%; max-width: 1248px; margin
 
 /* Section Heading */
 body .laav-head { padding-top: 96px; padding-bottom: 40px; text-align: center; }
+@media (min-width: 768px) {
+  body.type-index .laav-head--first { padding-top: 64px; padding-bottom: 32px; }
+}
 body :is(.laav-head, .laav-campaign, .laav-story, .laav-statement) h2 { margin: 0; padding: 0; font-size: 42px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; color: var(--kt-text); }
 body :is(.laav-head, .laav-campaign, .laav-story, .laav-statement) h2::before,
 body :is(.laav-head, .laav-campaign, .laav-story, .laav-statement) h2::after { content: none; }
@@ -1167,25 +1179,27 @@ body :is(.laav-head, .laav-campaign, .laav-story, .laav-statement) p.laav-eyebro
 body .laav-head h2 { text-align: center; }
 body .laav-head p.laav-lead { max-width: 46ch; margin: 14px auto 0; font-size: 17px; line-height: 1.6; color: var(--kt-muted); }
 
-/* Category Card (rozcestník): celá karta je jeden odkaz */
+/* Category Card (rozcestník): celá karta je jeden odkaz, pod fotkou název a šipka */
 body.type-index .next-to-carousel-banners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
 body.type-index .next-to-carousel-banners .banner-wrapper { width: auto; max-width: none; margin: 0; padding: 0; background: var(--kt-bg); }
-body.type-index a.laav-card { display: flex; flex-direction: column; height: 100%; color: var(--kt-text); text-decoration: none; }
+body.type-index a.laav-card { display: flex; flex-direction: column; height: 100%; color: var(--kt-text); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 body.type-index a.laav-card .extended-banner-texts { display: none !important; }
-body.type-index .laav-card__media { display: block; height: min(37vw, 580px); overflow: hidden; }
-body.type-index .laav-card__media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 68%; transition: transform .8s ease; }
-body.type-index .laav-card__body { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 32px 22px; }
-body.type-index .laav-card__copy { display: block; }
-body.type-index .laav-card h2 { margin: 0 0 4px; padding: 0; font-size: 28px; line-height: 1.2; text-align: left; color: var(--kt-text); }
+body.type-index .laav-card__media { display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 600px; overflow: hidden; }
+body.type-index .laav-card__media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 66%; transition: transform .5s ease; }
+body.type-index a.laav-card[data-laav-cat="difuzery-do-auta"] .laav-card__media img { object-position: 50% 58%; }
+body.type-index .laav-card__body { display: flex; flex: 1 0 auto; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box; min-height: 88px; padding: 12px 32px; transition: background-color .22s ease; }
+body.type-index .laav-card h2 { margin: 0; padding: 0; font-size: 28px; line-height: 1.2; text-align: left; color: var(--kt-text); }
 body.type-index .laav-card h2::before,
 body.type-index .laav-card h2::after { content: none; }
-body.type-index .laav-card__text { display: block; font-size: 15px; line-height: 1.5; color: var(--kt-muted); }
-body.type-index .laav-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: var(--kt-text); border-bottom: 1px solid var(--kt-gold); transition: border-color .2s ease; }
-body.type-index a.laav-card:hover .laav-link { border-bottom-color: var(--kt-text); }
-body.type-index a.laav-card:hover .laav-arrow { transform: translateX(4px); }
+body.type-index .laav-card .laav-arrow { width: 28px; height: 15px; }
 body.type-index a.laav-card:focus-visible { outline: 2px solid var(--kt-gold); outline-offset: -3px; }
+body.type-index a.laav-card:active .laav-card__body { background: #EDEAE2; }
 @media (hover: hover) {
+  body.type-index a.laav-card:hover .laav-card__body { background: #F1EFE8; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   body.type-index a.laav-card:hover .laav-card__media img { transform: scale(1.025); }
+  body.type-index a.laav-card:hover .laav-arrow { transform: translateX(5px); }
 }
 
 /* Oblíbené produkty: Product Card a Product Grid ze sekce 22 */
@@ -1257,14 +1271,14 @@ body .laav-statement a.laav-btn { margin-top: 40px; color: #111; background-colo
 body .laav-statement a.laav-btn:hover { color: #111; background-color: #E9E3D8; border-color: #E9E3D8; }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-  body.type-index .laav-card__body { padding: 18px 24px 20px; }
+  body.type-index .laav-card__body { padding-left: 28px; padding-right: 28px; }
   body.type-index .laav-card h2 { font-size: 24px; }
   body .laav-story__copy { padding: 48px 40px; }
   body .laav-campaign > div { padding: 56px 40px; }
 }
 @media (max-width: 991px) {
-  body.type-index .laav-card__media { height: 44vw; }
-  body.type-index .laav-card__body { flex-direction: column; align-items: flex-start; padding: 18px 20px 20px; }
+  body.type-index .laav-card__media { aspect-ratio: 16 / 11; }
+  body.type-index .laav-card__body { min-height: 76px; padding-left: 20px; padding-right: 20px; }
   body.type-index .laav-card h2 { font-size: 24px; }
   body.type-index .products.products-block:not(.product-slider) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body .laav-head { padding-top: 72px; padding-bottom: 32px; }
@@ -1287,11 +1301,12 @@ body .laav-statement a.laav-btn:hover { color: #111; background-color: #E9E3D8; 
 }
 @media (max-width: 767px) {
   body.type-index .next-to-carousel-banners { grid-template-columns: minmax(0, 1fr); }
-  body.type-index .laav-card__media { height: 62vw; }
-  body.type-index .laav-card__body { gap: 10px; padding: 14px 16px 18px; }
-  body.type-index .laav-card h2 { font-size: 22px; }
-  body.type-index .laav-card__text { font-size: 14px; }
-  body.type-index .laav-link { font-size: 12px; }
+  body.type-index .laav-card__media { aspect-ratio: 16 / 10; }
+  body.type-index .laav-card__body { min-height: 64px; padding: 8px 18px; }
+  body.type-index .laav-card h2 { font-size: clamp(21px, 5.8vw, 25px); }
+  body.type-index .laav-card .laav-arrow { width: 26px; height: 14px; }
+  body.type-index .benefit-banners-full-width + .laav-head--first,
+  body.type-index .laav-head--first { padding-top: 28px; padding-bottom: 20px; }
   body.type-index main#content > .products-wrapper { padding: 0 16px !important; }
   body .laav-head { padding-top: 56px; padding-bottom: 24px; }
   body :is(.laav-head, .laav-campaign, .laav-story) h2 { font-size: 30px; }
@@ -1314,10 +1329,8 @@ body .laav-statement a.laav-btn:hover { color: #111; background-color: #E9E3D8; 
 }
 @media (prefers-reduced-motion: reduce) {
   body.type-index .laav-card__media img,
-  body.type-index .laav-link,
+  body.type-index .laav-card__body,
   .laav-arrow { transition: none; }
-  body.type-index a.laav-card:hover .laav-card__media img,
-  body.type-index a.laav-card:hover .laav-arrow { transform: none; }
 }
 
 /* 24. Drobečková navigace: jedna komponenta pro celý web (nativní BreadcrumbList Shoptetu) */
