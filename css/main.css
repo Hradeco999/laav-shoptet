@@ -1104,12 +1104,6 @@ body .benefitBanner__data .laav-short { display: none; }
 }
 @media (max-width: 767px) {
   body:is(.type-category, .type-search) main#content { padding: 0 16px !important; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner { gap: 18px 12px; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__item { padding: 0; border-left: 0; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture { margin-bottom: 8px; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture :is(img, svg) { width: 24px; height: 24px; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__title { font-size: 14px; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__data { margin-top: 2px; font-size: 13px; line-height: 1.45; }
   body .benefitBanner__data .laav-long { display: none; }
   body .benefitBanner__data .laav-short { display: inline; }
   body .products.products-block:not(.product-slider) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
@@ -1135,12 +1129,13 @@ body .benefitBanner__data .laav-short { display: none; }
   body .products:is(.products-block, .product-slider) .p .prices .price-final { font-size: 16px; }
   body .products:is(.products-block, .product-slider) .p .availability { margin-bottom: 10px; font-size: 12px; }
   body .products:is(.products-block, .product-slider) .p .p-tools .btn { height: 44px !important; padding: 0 6px; font-size: 12px; letter-spacing: .05em; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width { padding: 24px 16px; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__item { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 18px 0; text-align: left; border-left: 0; border-top: 1px solid var(--kt-line); }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__item:first-child { border-top: 0; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture { width: 32px !important; margin: 0; }
-  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__content { text-align: left; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width { padding: 22px 16px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__item { padding: 0; border-left: 0; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture { margin-bottom: 8px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__picture :is(img, svg) { width: 24px; height: 24px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__title { font-size: 14px; }
+  body:is(.type-category, .type-search, .type-index, .type-product) .benefit-banners-full-width .benefitBanner__data { margin-top: 2px; font-size: 13px; line-height: 1.45; }
 }
 @media (max-width: 359px) {
   body .products.products-block:not(.product-slider) { column-gap: 8px; }
