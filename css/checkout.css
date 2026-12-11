@@ -189,7 +189,7 @@ body.ordering-process #submit-order::after { grid-column: 2; grid-row: 1 / span 
   body.ordering-process :is(#continue-order-button, #orderFormButton, #submit-order, .lc-sticky button, .lc-empty__cta):hover::after { transform: translateX(4px); }
 }
 @media (max-width: 413.98px) {
-  body.ordering-process .lc-sticky button { gap: 8px; padding: 0 12px; font-size: 12px; letter-spacing: .04em; white-space: normal; text-align: center; }
+  body.ordering-process #lc-sticky button { gap: 8px; padding: 0 12px; font-size: 12px; letter-spacing: .04em; white-space: normal; text-align: center; }
 }
 
 /* podpora */
