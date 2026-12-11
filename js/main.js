@@ -879,10 +879,23 @@
     [/slož/i, '<path d="M5 19C4 10 10 4.500 20 4c0 10-5.500 16-14.500 15z"/><path d="M4 20 14 10"/>'],
     [/výrob/i, '<path d="M8 12.500V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500a1.500 1.500 0 0 1 3 0V11m0-5a1.500 1.500 0 0 1 3 0v8c0 4-2.500 7-6 7-2.700 0-4-1.200-5.500-3.700L3.700 13a1.500 1.500 0 0 1 2.500-1.500L8 14"/>']
   ];
+  // kratší texty benefitů pro mobil (dlouhé z administrace zůstávají na větších šířkách)
+  var BENEFIT_SHORT = [[/doruč/i, 'Pečlivě zabaleno'], [/expedic/i, 'Rychle k vám'], [/slož/i, 'Šetrné ingredience'], [/výrob/i, 'Vyrobeno v Česku']];
+  function benefitShort(item, title) {
+    var data = q('.benefitBanner__data', item);
+    var match = BENEFIT_SHORT.filter(function (i) { return i[0].test(title); })[0];
+    if (!data || !match || q('.laav-short', data)) return;
+    var long = el('span', 'laav-long');
+    while (data.firstChild) long.appendChild(data.firstChild);
+    data.appendChild(long);
+    data.appendChild(el('span', 'laav-short', match[1]));
+  }
+
   function benefitIcons() {
     qa('.benefitBanner:is(.position--benefitCategory, .position--benefitHomepage, .position--benefitProduct) .benefitBanner__item').forEach(function (item) {
       var pic = q('.benefitBanner__picture', item);
       var title = q('.benefitBanner__title', item);
+      if (title) benefitShort(item, title.textContent);
       if (!pic || !title || q('svg', pic)) return;
       var match = BENEFIT_ICONS.filter(function (i) { return i[0].test(title.textContent); })[0];
       if (!match) return; // neznámý benefit si nechá svůj obrázek
@@ -959,12 +972,6 @@
   // Skript je jen skládá do sekcí; když v administraci něco chybí, sekce se vynechá.
   var ARROW = '<svg class="laav-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15.5 1.5 20 6l-4.5 4.5"/></svg>';
 
-  // Texty karet rozcestníku. Popisek lze přepsat v administraci (text u banneru).
-  var LAAV_HERO_COPY = {
-    'vonne-svicky': { text: 'Atmosféra, kterou si zamilujete.', cta: 'Objevte svíčky' },
-    'difuzery-do-auta': { text: 'Vůně, která vás doprovází.', cta: 'Objevte difuzéry' }
-  };
-
   function sectionHead(title, lead) {
     var head = el('div', 'laav-head laav-wrap');
     head.appendChild(el('h2', '', nbsp(title)));
@@ -978,27 +985,26 @@
     return a;
   }
 
-  /* Category Card: nativní banner (odkaz, fotka, měření) zůstává, doplní se textová plocha */
+  /* Category Card: nativní banner (odkaz, fotka, měření) zůstává, doplní se řádek s názvem a šipkou.
+     Banner v administraci míří na zkrácenou adresu, kartu proto vede na adresu kategorie jako menu. */
+  var LAAV_HERO_HREF = { 'vonne-svicky': '/kategorie/vonne-svicky/', 'difuzery-do-auta': '/kategorie/difuzery-do-auta/' };
+
   function homeHero() {
     qa('.next-to-carousel-banners .banner-wrapper > a').forEach(function (a) {
       var img = q(':scope > img', a);
       var native = q('.extended-banner-title', a);
       var title = native && native.textContent.replace(/[\s›»>→]+$/, '').trim();
       if (!img || !title) return;
-      var copy = LAAV_HERO_COPY[pathOf(a).split('/').filter(Boolean).pop()] || {};
-      var own = q('.extended-banner-text', a);
-      var text = (own && own.textContent.trim()) || copy.text;
+      var key = pathOf(a).split('/').filter(Boolean).pop();
+      if (LAAV_HERO_HREF[key]) a.setAttribute('href', LAAV_HERO_HREF[key]);
+      a.setAttribute('data-laav-cat', key);
       var media = el('span', 'laav-card__media');
       a.insertBefore(media, img);
       media.appendChild(img);
+      img.alt = ''; // odkaz pojmenovává nadpis, fotka je ilustrační
       var body = el('span', 'laav-card__body');
-      var left = el('span', 'laav-card__copy');
-      left.appendChild(el('h2', '', title));
-      if (text) left.appendChild(el('span', 'laav-card__text', nbsp(text)));
-      var cta = el('span', 'laav-link', copy.cta || 'Zobrazit nabídku');
-      cta.insertAdjacentHTML('beforeend', ARROW);
-      body.appendChild(left);
-      body.appendChild(cta);
+      body.appendChild(el('h2', '', title));
+      body.insertAdjacentHTML('beforeend', ARROW);
       a.appendChild(body);
       a.classList.add('laav-card');
     });
@@ -1011,7 +1017,9 @@
     qa(':scope > .products-wrapper', content).forEach(function (wrap, i) {
       var title = wrap.previousElementSibling;
       if (title && title.classList.contains('homepage-group-title')) {
-        content.insertBefore(sectionHead(title.textContent.trim(), i ? '' : 'Objevte favority našich zákazníků.'), title);
+        var head = sectionHead(title.textContent.trim(), i ? '' : 'Objevte favority našich zákazníků.');
+        if (!i) head.classList.add('laav-head--first');
+        content.insertBefore(head, title);
         title.classList.add('laav-off');
       }
       var list = q(':scope > .products', wrap);
