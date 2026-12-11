@@ -181,8 +181,8 @@ body.ordering-process :is(#continue-order-button, #orderFormButton, #submit-orde
 body.ordering-process :is(#continue-order-button, #orderFormButton, #submit-order) span::before, body.ordering-process :is(#continue-order-button, #orderFormButton, #submit-order) span::after, body.ordering-process :is(#continue-order-button, #orderFormButton, #submit-order)::before { content: none; }
 body.ordering-process :is(#continue-order-button, #orderFormButton, #submit-order, .lc-sticky button, .lc-empty__cta)::after { content: ''; flex: none; width: 22px; height: 12px; margin: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Cpath d='M0 6h20M15.5 1.5 20 6l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Cpath d='M0 6h20M15.5 1.5 20 6l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .25s ease; }
 /* závazné tlačítko: dodatek o povinnosti platby zůstává na druhém řádku */
-body.ordering-process #submit-order { display: grid; grid-template-columns: auto auto; align-content: center; column-gap: 12px; }
-body.ordering-process #submit-order span { grid-column: 1; text-align: center; }
+body.ordering-process #submit-order { display: grid; grid-template-columns: auto auto; align-content: center; column-gap: 12px; row-gap: 0; }
+body.ordering-process #submit-order span { grid-column: 1; display: block; height: auto; padding: 0; text-align: center; }
 body.ordering-process #submit-order .order-button-suffix { font-size: 12px; letter-spacing: .02em; text-transform: none; }
 body.ordering-process #submit-order::after { grid-column: 2; grid-row: 1 / span 2; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
