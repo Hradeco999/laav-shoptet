@@ -299,3 +299,48 @@ body.laav-foot-ready #footer #signature { float: none; order: 3; margin: 0; padd
   body .laav-mega, body dialog.laav-menu[open], body .laav-menu ul.laav-menu__sub, body .laav-veil,
   body .navigation-buttons, body .laav-menu__toggle::after, body .laav-nav-toggle::before { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Nastavení cookies (nativní dialog) ---------- */
+body:has(#cboxContent.cookiesDialog) #cboxOverlay { background: #111 !important; opacity: .45 !important; }
+.template-14 #cboxContent.cookiesDialog { background: #fff; border: 0; border-radius: 0; box-shadow: none; }
+.template-14 #cboxContent.cookiesDialog #cboxLoadedContent { box-sizing: border-box; margin: 0; padding: 0; background: #fff; border: 0; }
+.template-14 #cboxContent.cookiesDialog .colorbox-html-content { box-sizing: border-box; padding: 40px; font-family: var(--font-main); color: var(--kt-text); text-align: left; background: #fff; border: 0; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__form { margin: 0; padding: 0; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__title { margin: 0 0 10px; padding: 0 40px 0 0; font-family: var(--font-main); font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--kt-text); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__perex { margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: var(--kt-muted); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__data { margin: 0 0 24px; padding: 0; background: none; border: 0; border-top: 1px solid var(--kt-line); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0; padding: 16px 0; border: 0; border-bottom: 1px solid var(--kt-line); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__col1 { flex: 1; min-width: 0; padding: 0; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__col2 { flex: none; padding: 0; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__name { margin: 0 0 4px; font-size: 15px; line-height: 1.4; color: var(--kt-muted); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__name strong { font-weight: 500; color: var(--kt-text); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__text { font-size: 13px; line-height: 1.55; color: var(--kt-muted); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__status { display: block; margin: 0; padding: 0; background: none; border: 0; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__state { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 0 0 30px; font-size: 13px; font-weight: 400; color: var(--kt-text); cursor: pointer; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__state::before { content: ''; position: absolute; top: 50%; left: 0; box-sizing: border-box; width: 20px; height: 20px; margin: -10px 0 0; background: #fff; border: 1px solid var(--kt-border); border-radius: 0; box-shadow: none; transform: none; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__state::after { content: ''; position: absolute; top: 50%; left: 7px; box-sizing: border-box; width: 6px; height: 11px; margin: -7px 0 0; background: none; border: solid #fff; border-width: 0 1.5px 1.5px 0; border-radius: 0; opacity: 0; transform: rotate(45deg); }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__checkbox:checked + .cookiesSetting__item__state::before { background: #111; border-color: #111; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__checkbox:checked + .cookiesSetting__item__state::after { opacity: 1; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__item__checkbox:focus-visible + .cookiesSetting__item__state::before { outline: 2px solid var(--kt-gold); outline-offset: 2px; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__bottom { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 0; padding: 0; border: 0; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__uncheck { display: flex; flex: 1 1 150px; margin: 0; padding: 0; }
+.template-14 #cboxContent.cookiesDialog :is(.cookiesSetting__button, .cookiesSetting__uncheckLink) { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: auto; height: 48px; margin: 0; padding: 0 18px; font-family: var(--font-main); font-size: 13px; font-weight: 400; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--kt-text) !important; background: #fff !important; border: 1px solid #111 !important; border-radius: 0; box-shadow: none; text-shadow: none; cursor: pointer; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__button { flex: 1 1 190px; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__uncheckLink { flex: 1; }
+.template-14 #cboxContent.cookiesDialog :is(.cookiesSetting__button, .cookiesSetting__uncheckLink):hover { color: #fff !important; background: #111 !important; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__button--green { color: #fff !important; background: #111 !important; }
+.template-14 #cboxContent.cookiesDialog .cookiesSetting__button--green:hover { background: #34312D !important; border-color: #34312D !important; }
+.template-14 #cboxContent.cookiesDialog :is(button, #cboxClose):focus-visible { outline: 2px solid var(--kt-gold); outline-offset: 2px; }
+.template-14 #cboxContent.cookiesDialog #cboxClose { display: flex; align-items: center; justify-content: center; top: 10px; right: 10px; bottom: auto; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 0; color: var(--kt-text); background: none !important; border: 0; }
+.template-14 #cboxContent.cookiesDialog #cboxClose::before { content: ''; position: static; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--laav-ico-close) center / contain no-repeat; mask: var(--laav-ico-close) center / contain no-repeat; }
+.template-14 #cboxContent.cookiesDialog #cboxClose::after { content: none; }
+@media (max-width: 767px) {
+  .template-14 #cboxContent.cookiesDialog .colorbox-html-content { padding: 24px 18px 20px; }
+  .template-14 #cboxContent.cookiesDialog .cookiesSetting__perex { margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
+  .template-14 #cboxContent.cookiesDialog .cookiesSetting__item { padding: 12px 0; }
+  .template-14 #cboxContent.cookiesDialog .cookiesSetting__data { margin-bottom: 16px; }
+  .template-14 #cboxContent.cookiesDialog .cookiesSetting__title { font-size: 24px; }
+  .template-14 #cboxContent.cookiesDialog .cookiesSetting__item { gap: 14px; }
+  .template-14 #cboxContent.cookiesDialog .cookiesSetting__bottom { flex-direction: column-reverse; gap: 8px; }
+  .template-14 #cboxContent.cookiesDialog :is(.cookiesSetting__button, .cookiesSetting__uncheck) { flex: none; width: 100%; }
+}
